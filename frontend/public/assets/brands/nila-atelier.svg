@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs><linearGradient id="na" x1="14" y1="14" x2="66" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs>
+  <polygon points="24,16 56,16 70,34 40,68 10,34" fill="url(#na)"/>
+  <polyline points="10,34 70,34" stroke="#e0e7ff" stroke-width="2.2"/>
+  <polyline points="24,16 32,34 40,68 48,34 56,16" stroke="#c7d2fe" stroke-width="2" fill="none"/>
+</svg>

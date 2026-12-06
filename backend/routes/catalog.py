@@ -1,4 +1,5 @@
 import json
+import re
 from fastapi import APIRouter, Query
 from mysql_store import connect
 
@@ -195,17 +196,42 @@ def catalog(
         return {"products": [json.loads(r[0]) for r in cur.fetchall()], "total": total, "page": page}
 
 
+def _brand_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.strip().lower()).strip("-")
+
+
+def _fetch_brands(cur):
+    approved = "COALESCE(doc->>'$.approval_status','approved')='approved'"
+    cur.execute(
+        f"SELECT doc->>'$.brand' AS b, COUNT(*) AS cnt, MIN(doc->>'$.images[0]') AS img, MIN(category_key) AS cat "
+        f"FROM products WHERE {approved} AND doc->>'$.brand' IS NOT NULL AND doc->>'$.brand' != '' "
+        f"GROUP BY b ORDER BY cnt DESC, b ASC"
+    )
+    out = []
+    for name, cnt, img, cat in cur.fetchall():
+        if not name:
+            continue
+        slug = _brand_slug(name)
+        out.append(
+            {
+                "id": f"brand-{slug}",
+                "name": name,
+                "slug": slug,
+                "logo_url": f"/assets/brands/{slug}.svg",
+                "category": cat or "Collections",
+                "count": int(cnt),
+                "image": img,
+                "active": True,
+            }
+        )
+    return out
+
+
 @router.get("/catalog/brands")
 def list_brands():
-    """Return all brands with real product counts and a representative product image."""
+    """Return all active brands with slug, logo_url, category, and live product count."""
     with connect() as conn, conn.cursor() as cur:
-        cur.execute(
-            "SELECT doc->>'$.brand' AS b, COUNT(*) AS cnt, MIN(doc->>'$.images[0]') AS img "
-            "FROM products WHERE COALESCE(doc->>'$.approval_status','approved')='approved' "
-            "AND doc->>'$.brand' IS NOT NULL AND doc->>'$.brand' != '' "
-            "GROUP BY b ORDER BY cnt DESC, b ASC"
-        )
-        brands = [{"name": r[0], "count": int(r[1]), "image": r[2]} for r in cur.fetchall() if r[0]]
+        brands = _fetch_brands(cur)
     return {"brands": brands, "total": len(brands)}
 
 
@@ -244,12 +270,7 @@ def home_summary():
             if pid in by_id:
                 tiles[label] = by_id[pid]
 
-        cur.execute(
-            f"SELECT doc->>'$.brand' AS b, COUNT(*) AS cnt, MIN(doc->>'$.images[0]') AS img "
-            f"FROM products WHERE {approved} AND doc->>'$.brand' IS NOT NULL AND doc->>'$.brand' != '' "
-            f"GROUP BY b ORDER BY cnt DESC, b ASC"
-        )
-        brands = [{"name": r[0], "count": int(r[1]), "image": r[2]} for r in cur.fetchall() if r[0]]
+        brands = _fetch_brands(cur)
 
         cur.execute(f"SELECT doc FROM products WHERE {approved} ORDER BY CAST(doc->>'$.reviews' AS UNSIGNED) DESC, seq LIMIT 12")
         trending = [json.loads(r[0]) for r in cur.fetchall()]

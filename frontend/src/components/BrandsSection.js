@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight, BadgeCheck } from 'lucide-react';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api/catalog';
 
-// Exact 10 brand-category cards matching the purple-strip screenshot aesthetic
 const BRAND_CATEGORY_CARDS = [
   { label: 'Personal Care', category: 'Beauty and personal care', tileKey: 'Beauty and personal care' },
   { label: 'Electronics', category: 'Electronics', tileKey: 'Electronics' },
@@ -18,49 +17,61 @@ const BRAND_CATEGORY_CARDS = [
   { label: 'Home Essentials', category: 'Home and kitchen', tileKey: 'Home and kitchen' },
 ];
 
-// Styled original wordmark palettes for each demonstration brand
-const BRAND_STYLES = {
-  'Kora Studio': { color: '#6b21a8', font: 'Georgia, serif', style: 'italic', tag: 'ETHNIC STUDIO' },
-  'Shree Creations': { color: '#9f2089', font: 'Inter, sans-serif', weight: 800, tag: 'FESTIVE WEAR' },
-  'Aarav Enterprises': { color: '#1d4ed8', font: 'Inter, sans-serif', weight: 800, tag: 'DAILY VALUE' },
-  StyleKart: { color: '#e11d48', font: 'Georgia, serif', style: 'italic', weight: 800, tag: 'TREND EDIT' },
-  'Meera Textiles': { color: '#0f766e', font: 'Georgia, serif', weight: 700, tag: 'HANDLOOM' },
-  'Urban Bazaar': { color: '#ea580c', font: 'Inter, sans-serif', weight: 900, tag: 'LIFESTYLE' },
-  'Krishna Collections': { color: '#7c2d12', font: 'Georgia, serif', weight: 700, tag: 'HERITAGE' },
-  'Fab Deals India': { color: '#be185d', font: 'Inter, sans-serif', weight: 800, tag: 'BEST PICKS' },
-  'Indigo House': { color: '#1e3a8a', font: 'Inter, sans-serif', weight: 800, tag: 'DENIM & MEN' },
-  'Nila Atelier': { color: '#4338ca', font: 'Georgia, serif', style: 'italic', tag: 'JEWELLERY' },
-  'Saffron Lane': { color: '#b45309', font: 'Georgia, serif', weight: 700, tag: 'ARTISAN' },
-  'Mogra Works': { color: '#15803d', font: 'Inter, sans-serif', weight: 700, tag: 'BOTANICALS' },
-  'Tara Craft': { color: '#9333ea', font: 'Georgia, serif', weight: 700, tag: 'CRAFTED' },
-  'Veda Botanics': { color: '#047857', font: 'Inter, sans-serif', weight: 800, tag: 'CARE & WELLNESS' },
-  'NovaTech Audio': { color: '#111827', font: 'Inter, sans-serif', weight: 900, tag: 'TECH & AUDIO' },
-  'Aura Living': { color: '#6d28d9', font: 'Georgia, serif', weight: 700, tag: 'HOME & LIVING' },
+const BRAND_ACCENTS = {
+  'Urban Bazaar': { color: '#ea580c', tag: 'LIFESTYLE & DAILY' },
+  'Aarav Enterprises': { color: '#1d4ed8', tag: 'ESSENTIALS & VALUE' },
+  'Shree Creations': { color: '#9f2089', tag: 'ETHNIC & FESTIVE' },
+  'Fab Deals India': { color: '#db2777', tag: 'TRENDING DEALS' },
+  'Meera Textiles': { color: '#0f766e', tag: 'HANDLOOM & ETHNIC' },
+  'Aura Living': { color: '#6d28d9', tag: 'HOME & WELLNESS' },
+  'Kora Studio': { color: '#6b21a8', tag: 'DESIGNER STUDIO' },
+  'Tara Craft': { color: '#9333ea', tag: 'ARTISAN CRAFT' },
+  'NovaTech Audio': { color: '#0f172a', tag: 'TECH & AUDIO' },
+  'Indigo House': { color: '#1e3a8a', tag: 'MENSWEAR & DENIM' },
+  'Mogra Works': { color: '#15803d', tag: 'HOME & BOTANICALS' },
+  'Nila Atelier': { color: '#4338ca', tag: 'FINE JEWELLERY' },
+  'Saffron Lane': { color: '#d97706', tag: 'HERITAGE PICKS' },
+  StyleKart: { color: '#e11d48', tag: 'FASHION EDIT' },
+  'Veda Botanics': { color: '#047857', tag: 'CARE & WELLNESS' },
+  'Krishna Collections': { color: '#7c2d12', tag: 'FESTIVE HERITAGE' },
 };
 
-export function BrandWordmark({ name }) {
-  const s = BRAND_STYLES[name] || { color: '#570d48', font: 'Inter, sans-serif', weight: 800, tag: 'DEMO BRAND' };
+const toSlug = (name = '') =>
+  name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export function BrandLogoCard({ brand, pageMode = false }) {
+  const accent = BRAND_ACCENTS[brand.name] || { color: '#570d48', tag: brand.category || 'STOREFRONT' };
+  const slug = brand.slug || toSlug(brand.name);
+  const logoSrc = brand.logo_url || `/assets/brands/${slug}.svg`;
+
   return (
-    <div className="ms-brand-mark">
-      <span
-        style={{
-          color: s.color,
-          fontFamily: s.font,
-          fontStyle: s.style || 'normal',
-          fontWeight: s.weight || 700,
-        }}
-      >
-        {name}
+    <Link
+      to={`/search?brand=${encodeURIComponent(brand.name)}`}
+      className={`ms-brand-card ${pageMode ? 'ms-brand-card--page' : ''}`}
+      aria-label={`${brand.name} — ${brand.count} products`}
+    >
+      <div className="ms-brand-card__logo">
+        <img src={logoSrc} alt={`${brand.name} logo`} width={80} height={80} loading="lazy" />
+      </div>
+      <strong className="ms-brand-card__name" style={{ color: accent.color }}>
+        {brand.name}
+      </strong>
+      <small className="ms-brand-card__cat">{accent.tag}</small>
+      <span className="ms-brand-card__count">
+        {brand.count} {brand.count === 1 ? 'product' : 'products'}
       </span>
-      <small>{s.tag}</small>
-    </div>
+    </Link>
   );
 }
 
 export default function BrandsSection({ tiles = {}, initialBrands = null }) {
   const [brands, setBrands] = useState(initialBrands || []);
   const catTrackRef = useRef(null);
-  const brandTrackRef = useRef(null);
+  const brandViewportRef = useRef(null);
 
   useEffect(() => {
     if (initialBrands && initialBrands.length > 0) {
@@ -81,9 +92,12 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
     if (ref.current) ref.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
   };
 
+  // Duplicate brands for seamless infinite horizontal carousel loop
+  const loopBrands = brands.length > 0 ? [...brands, ...brands] : [];
+
   return (
     <>
-      {/* 1. Original / Featured Brand Collections (Purple-strip category cards) */}
+      {/* 1. Featured Brand Collections (Purple-strip category cards) */}
       <section className="ms-brand-cats" aria-label="Featured Brand Collections">
         <div className="ms-sec-head">
           <h2>
@@ -106,11 +120,7 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
           {BRAND_CATEGORY_CARDS.map(({ label, category, tileKey }) => {
             const img = tiles[tileKey] || tiles[category];
             return (
-              <Link
-                key={label}
-                to={`/category/${encodeURIComponent(category)}`}
-                className="ms-bcat-card"
-              >
+              <Link key={label} to={`/category/${encodeURIComponent(category)}`} className="ms-bcat-card">
                 <div className="ms-bcat-card__img">
                   {img ? <img src={img} alt={label} loading="lazy" /> : <span className="ms-skel-img" />}
                 </div>
@@ -121,39 +131,44 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
         </div>
       </section>
 
-      {/* 2. Popular Brands Carousel (Soft lavender strip with wide white brand cards) */}
+      {/* 2. Popular Brands Animated Infinite Logo Carousel */}
       <section className="ms-pop-brands" aria-label="Popular Brands">
         <div className="ms-pop-brands__head">
           <div>
-            <h2>Popular Demo Brands</h2>
-            <small>Original demonstration storefront brands backed by live MySQL catalog</small>
+            <div className="ms-pop-brands__title-row">
+              <h2>Popular Brands</h2>
+              <span className="ms-demo-pill">Demo Brands</span>
+            </div>
+            <small>Discover your favourite brands and collections.</small>
           </div>
           <div className="ms-trending__ctrls">
             <Link to="/brands" className="ms-sec-link" style={{ marginRight: 8 }}>
               View All ({brands.length}) →
             </Link>
-            <button type="button" aria-label="Scroll brands left" onClick={() => scrollRow(brandTrackRef, -1)}>
+            <button
+              type="button"
+              aria-label="Scroll brands left"
+              onClick={() => scrollRow(brandViewportRef, -1)}
+            >
               <ChevronLeft size={18} />
             </button>
-            <button type="button" aria-label="Scroll brands right" onClick={() => scrollRow(brandTrackRef, 1)}>
+            <button
+              type="button"
+              aria-label="Scroll brands right"
+              onClick={() => scrollRow(brandViewportRef, 1)}
+            >
               <ChevronRight size={18} />
             </button>
           </div>
         </div>
 
         <div className="ms-pop-brands__strip">
-          <div className="ms-pop-brands__track" ref={brandTrackRef}>
-            {brands.map((b) => (
-              <Link
-                key={b.name}
-                to={`/search?brand=${encodeURIComponent(b.name)}`}
-                className="ms-brand-card"
-                aria-label={`${b.name} (${b.count} products)`}
-              >
-                <BrandWordmark name={b.name} />
-                <span className="ms-brand-card__count">{b.count} products</span>
-              </Link>
-            ))}
+          <div className="ms-pop-brands__viewport" ref={brandViewportRef}>
+            <div className="ms-pop-brands__marquee">
+              {loopBrands.map((b, idx) => (
+                <BrandLogoCard key={`${b.id || b.name}-${idx}`} brand={b} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

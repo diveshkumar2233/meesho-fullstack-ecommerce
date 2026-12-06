@@ -1656,3 +1656,153 @@ body {
     padding: 14px 10px;
   }
 }
+
+
+/* ===== Premium Animated Brand Logo Carousel (80x80 SVG Logos + Infinite Loop) ===== */
+.ms-pop-brands__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ms-demo-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6d28d9;
+  background: #f3e8ff;
+  border: 1px solid #ddd6fe;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.ms-pop-brands__strip {
+  background: linear-gradient(180deg, #f3efff 0%, #ebe5ff 100%);
+  border: 1px solid #e4dbfc;
+  border-radius: 18px;
+  padding: 24px 18px;
+  overflow: hidden;
+}
+.ms-pop-brands__viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.ms-pop-brands__viewport::-webkit-scrollbar {
+  display: none;
+}
+.ms-pop-brands__marquee {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: ms-brand-loop 42s linear infinite;
+}
+.ms-pop-brands__strip:hover .ms-pop-brands__marquee,
+.ms-pop-brands__strip:focus-within .ms-pop-brands__marquee {
+  animation-play-state: paused;
+}
+@keyframes ms-brand-loop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 9px)); }
+}
+
+.ms-brand-card {
+  flex: 0 0 244px;
+  min-height: 204px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e8e2f8;
+  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 18px;
+  text-align: center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+}
+.ms-brand-card:hover,
+.ms-brand-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(109, 40, 217, 0.16);
+  border-color: #c4b5fd;
+  outline: none;
+}
+.ms-brand-card__logo {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ms-brand-card__logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+.ms-brand-card:hover .ms-brand-card__logo {
+  transform: scale(1.1);
+}
+.ms-brand-card__name {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.ms-brand-card__cat {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #7c7894;
+}
+.ms-brand-card__count {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7c3aed;
+  background: #f5f0ff;
+  border: 1px solid #e9ddff;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.ms-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+.ms-brand-card--page {
+  flex: none;
+  min-height: 210px;
+}
+
+@media (max-width: 680px) {
+  .ms-brand-card {
+    flex: 0 0 196px;
+    min-height: 178px;
+    padding: 16px 12px;
+  }
+  .ms-brand-card__logo,
+  .ms-brand-card__logo img {
+    width: 64px;
+    height: 64px;
+  }
+  .ms-brand-card__name {
+    font-size: 14.5px;
+  }
+  .ms-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-pop-brands__marquee {
+    animation: none !important;
+  }
+  .ms-brand-card,
+  .ms-brand-card__logo {
+    transition: none !important;
+  }
+}
