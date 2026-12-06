@@ -5,7 +5,7 @@
   "name": "Women Ethnic",
   "img": "https://images.unsplash.com/photo-1732709470611-670308da8c5e",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -13,7 +13,7 @@
   "name": "Women Western",
   "img": "https://images.unsplash.com/photo-1445205170230-053b83016050",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -21,7 +21,7 @@
   "name": "Men",
   "img": "https://images.unsplash.com/photo-1602810320073-1230c46d89d4",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -29,7 +29,7 @@
   "name": "Kids",
   "img": "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -37,7 +37,7 @@
   "name": "Home & Kitchen",
   "img": "https://images.pexels.com/photos/279648/pexels-photo-279648.jpeg",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -45,7 +45,7 @@
   "name": "Beauty & Health",
   "img": "https://images.unsplash.com/photo-1596462502278-27bfdc403348",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -53,7 +53,7 @@
   "name": "Electronics",
   "img": "https://images.pexels.com/photos/1599791/pexels-photo-1599791.jpeg",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_data.py",
@@ -61,7 +61,7 @@
   "name": "Bags & Footwear",
   "img": "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -69,7 +69,7 @@
   "name": "Women Ethnic",
   "img": "https://images.unsplash.com/photo-1610030469983-98e550d6193c",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -77,7 +77,7 @@
   "name": "Women Western",
   "img": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -85,7 +85,7 @@
   "name": "Men",
   "img": "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -93,7 +93,7 @@
   "name": "Kids",
   "img": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -101,7 +101,7 @@
   "name": "Mobiles & Tablets",
   "img": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -109,7 +109,7 @@
   "name": "Electronics",
   "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -117,7 +117,7 @@
   "name": "Home & Kitchen",
   "img": "https://images.unsplash.com/photo-1556911220-bff31c812dba",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -125,7 +125,7 @@
   "name": "Beauty & Health",
   "img": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_fixed_images.py",
@@ -133,7 +133,7 @@
   "name": "Bags & Footwear",
   "img": "https://images.unsplash.com/photo-1491553895911-0055eca6402d",
   "price": 0,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_mobile_phones.py",
@@ -141,7 +141,7 @@
   "name": "Redmi 13C 128GB",
   "img": "https://images.unsplash.com/photo-1598327105666-5b89351aff97",
   "price": 8999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_mobile_phones.py",
@@ -149,7 +149,7 @@
   "name": "iPhone 15 Pro Max 256GB",
   "img": "https://images.unsplash.com/photo-1634403665481-74948d815f03",
   "price": 129900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -157,7 +157,7 @@
   "name": "Silk Saree",
   "img": "https://images.unsplash.com/photo-1617396900799-f4ec2b43c7ae",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -173,7 +173,7 @@
   "name": "Palazzo Suit",
   "img": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -181,7 +181,7 @@
   "name": "Casual Dress",
   "img": "https://images.unsplash.com/photo-1595777457583-95e059d581b8",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -197,7 +197,7 @@
   "name": "Party Dress",
   "img": "https://images.unsplash.com/photo-1566174053879-31528523f8ae",
   "price": 699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -205,7 +205,7 @@
   "name": "Palazzo Pants",
   "img": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1",
   "price": 349,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -213,7 +213,7 @@
   "name": "Crop Top",
   "img": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa",
   "price": 249,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -221,7 +221,7 @@
   "name": "T-Shirt",
   "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
   "price": 199,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -229,7 +229,7 @@
   "name": "Track Pants",
   "img": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8",
   "price": 349,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -237,7 +237,7 @@
   "name": "T-Shirt Set",
   "img": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -245,7 +245,7 @@
   "name": "Girls Dress",
   "img": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -253,7 +253,7 @@
   "name": "Kids Jeans",
   "img": "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -269,7 +269,7 @@
   "name": "iPhone 13 128GB",
   "img": "https://images.unsplash.com/photo-1632661674596-df8be070a5c5",
   "price": 55999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -277,7 +277,7 @@
   "name": "iPhone 12 64GB",
   "img": "https://images.unsplash.com/photo-1611472173362-3f53dbd65d80",
   "price": 45999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -285,7 +285,7 @@
   "name": "Smartphone 4GB RAM 64GB",
   "img": "https://images.unsplash.com/photo-1585060544812-6b45742d762f",
   "price": 6999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -293,7 +293,7 @@
   "name": "iPad 10th Gen",
   "img": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0",
   "price": 34999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -317,7 +317,7 @@
   "name": "Budget Smartphone 3GB",
   "img": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2",
   "price": 4999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -325,7 +325,7 @@
   "name": "Wireless Earbuds",
   "img": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -333,7 +333,7 @@
   "name": "Bluetooth Speaker",
   "img": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -341,7 +341,7 @@
   "name": "Neckband",
   "img": "https://images.unsplash.com/photo-1484704849700-f032a568e944",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -349,7 +349,7 @@
   "name": "Smart Watch",
   "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -357,7 +357,7 @@
   "name": "Fitness Band",
   "img": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6",
   "price": 999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -365,7 +365,7 @@
   "name": "Power Bank 10000mAh",
   "img": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -373,7 +373,7 @@
   "name": "Phone Charger Fast 33W",
   "img": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -381,7 +381,7 @@
   "name": "USB Cable Set",
   "img": "https://images.unsplash.com/photo-1625948515291-69613efd103f",
   "price": 149,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -389,7 +389,7 @@
   "name": "Wireless Mouse",
   "img": "https://images.unsplash.com/photo-1527814050087-3793815479db",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -397,7 +397,7 @@
   "name": "Keyboard Wireless",
   "img": "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -405,7 +405,7 @@
   "name": "Phone Case",
   "img": "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb",
   "price": 99,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -413,7 +413,7 @@
   "name": "Dinner Set",
   "img": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -421,7 +421,7 @@
   "name": "Bed Sheet Set",
   "img": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -437,7 +437,7 @@
   "name": "Pressure Cooker",
   "img": "https://images.unsplash.com/photo-1585515320310-259814833e62",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -453,7 +453,7 @@
   "name": "Skincare Combo",
   "img": "https://images.unsplash.com/photo-1556228578-8c89e6adf883",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -461,7 +461,7 @@
   "name": "Hair Care Set",
   "img": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc",
   "price": 349,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -469,7 +469,7 @@
   "name": "Face Cream",
   "img": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd",
   "price": 249,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -477,7 +477,7 @@
   "name": "Lipstick Set",
   "img": "https://images.unsplash.com/photo-1586495777744-4413f21062fa",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -485,7 +485,7 @@
   "name": "Women Handbag",
   "img": "https://images.unsplash.com/photo-1584917865442-de89df76afd3",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -493,7 +493,7 @@
   "name": "Men Casual Shoes",
   "img": "https://images.unsplash.com/photo-1549298916-b41d501d3772",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -501,7 +501,7 @@
   "name": "Sports Shoes",
   "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -509,7 +509,7 @@
   "name": "Backpack",
   "img": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -517,7 +517,7 @@
   "name": "Sandals",
   "img": "https://images.unsplash.com/photo-1603487742131-4160ec999306",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_proper_images.py",
@@ -525,7 +525,7 @@
   "name": "Wallet",
   "img": "https://images.unsplash.com/photo-1627123424574-724758594e93",
   "price": 249,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -533,7 +533,7 @@
   "name": "Cotton Kurti",
   "img": "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -549,7 +549,7 @@
   "name": "Anarkali Suit",
   "img": "https://images.pexels.com/photos/1813947/pexels-photo-1813947.jpeg",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -557,7 +557,7 @@
   "name": "Casual Dress",
   "img": "https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -565,7 +565,7 @@
   "name": "Denim Jeans",
   "img": "https://images.pexels.com/photos/1082526/pexels-photo-1082526.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -573,7 +573,7 @@
   "name": "Casual Shirt",
   "img": "https://images.pexels.com/photos/297933/pexels-photo-297933.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -581,7 +581,7 @@
   "name": "T-Shirt",
   "img": "https://images.pexels.com/photos/1192609/pexels-photo-1192609.jpeg",
   "price": 199,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -589,7 +589,7 @@
   "name": "Denim Jeans",
   "img": "https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg",
   "price": 699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -597,7 +597,7 @@
   "name": "Kids T-Shirt",
   "img": "https://images.pexels.com/photos/1620760/pexels-photo-1620760.jpeg",
   "price": 199,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -605,7 +605,7 @@
   "name": "iPhone 14 Pro Max 256GB",
   "img": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg",
   "price": 109900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -613,7 +613,7 @@
   "name": "Samsung Galaxy S23 256GB",
   "img": "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg",
   "price": 64999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -621,7 +621,7 @@
   "name": "iPad Air 5th Gen 256GB",
   "img": "https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg",
   "price": 59900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -629,7 +629,7 @@
   "name": "Apple AirPods Pro 2nd Gen",
   "img": "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg",
   "price": 22900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -637,7 +637,7 @@
   "name": "Apple Watch Series 9 GPS",
   "img": "https://images.pexels.com/photos/393047/pexels-photo-393047.jpeg",
   "price": 39900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -645,7 +645,7 @@
   "name": "Anker PowerCore 20000mAh",
   "img": "https://images.pexels.com/photos/4195325/pexels-photo-4195325.jpeg",
   "price": 2499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -653,7 +653,7 @@
   "name": "Cookware Set",
   "img": "https://images.pexels.com/photos/4686958/pexels-photo-4686958.jpeg",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -669,7 +669,7 @@
   "name": "Bed Sheet",
   "img": "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -677,7 +677,7 @@
   "name": "Makeup Kit",
   "img": "https://images.pexels.com/photos/1115128/pexels-photo-1115128.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -685,7 +685,7 @@
   "name": "Skincare Set",
   "img": "https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -701,7 +701,7 @@
   "name": "Women Handbag",
   "img": "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -709,7 +709,7 @@
   "name": "Men Shoes",
   "img": "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -717,7 +717,7 @@
   "name": "Sports Shoes",
   "img": "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_realistic.py",
@@ -725,7 +725,7 @@
   "name": "Backpack",
   "img": "https://images.pexels.com/photos/2905238/pexels-photo-2905238.jpeg",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -741,7 +741,7 @@
   "name": "Designer Party Saree",
   "img": "https://images.pexels.com/photos/3621952/pexels-photo-3621952.jpeg",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -749,7 +749,7 @@
   "name": "Cotton Printed Saree",
   "img": "https://images.pexels.com/photos/6069041/pexels-photo-6069041.jpeg",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -757,7 +757,7 @@
   "name": "Georgette Floral Saree",
   "img": "https://images.pexels.com/photos/9558599/pexels-photo-9558599.jpeg",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -797,7 +797,7 @@
   "name": "Bandhani Printed Saree",
   "img": "https://images.pexels.com/photos/6069042/pexels-photo-6069042.jpeg",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -805,7 +805,7 @@
   "name": "Tussar Silk Saree",
   "img": "https://images.pexels.com/photos/9558600/pexels-photo-9558600.jpeg",
   "price": 1599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -813,7 +813,7 @@
   "name": "Net Embellished Saree",
   "img": "https://images.pexels.com/photos/3621953/pexels-photo-3621953.jpeg",
   "price": 1399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -837,7 +837,7 @@
   "name": "Patola Silk Saree",
   "img": "https://images.pexels.com/photos/8148579/pexels-photo-8148579.jpeg",
   "price": 1799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -845,7 +845,7 @@
   "name": "Straight Cut Rayon Kurti",
   "img": "https://images.pexels.com/photos/3651597/pexels-photo-3651597.jpeg",
   "price": 349,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -853,7 +853,7 @@
   "name": "A-Line Floral Kurti",
   "img": "https://images.pexels.com/photos/6311564/pexels-photo-6311564.jpeg",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -861,7 +861,7 @@
   "name": "Printed Georgette Kurti",
   "img": "https://images.pexels.com/photos/6146977/pexels-photo-6146977.jpeg",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -869,7 +869,7 @@
   "name": "Embroidered Designer Kurti",
   "img": "https://images.pexels.com/photos/7679674/pexels-photo-7679674.jpeg",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -877,7 +877,7 @@
   "name": "Long Cotton Kurti",
   "img": "https://images.pexels.com/photos/8090165/pexels-photo-8090165.jpeg",
   "price": 379,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -885,7 +885,7 @@
   "name": "Casual Daily Wear Kurti",
   "img": "https://images.pexels.com/photos/7679856/pexels-photo-7679856.jpeg",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -893,7 +893,7 @@
   "name": "Party Wear Designer Kurti",
   "img": "https://images.pexels.com/photos/8090222/pexels-photo-8090222.jpeg",
   "price": 699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -901,7 +901,7 @@
   "name": "V-Neck Printed Kurti",
   "img": "https://images.pexels.com/photos/6146978/pexels-photo-6146978.jpeg",
   "price": 429,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -909,7 +909,7 @@
   "name": "High-Low Hemline Kurti",
   "img": "https://images.pexels.com/photos/7679857/pexels-photo-7679857.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -917,7 +917,7 @@
   "name": "Angrakha Style Kurti",
   "img": "https://images.pexels.com/photos/8090223/pexels-photo-8090223.jpeg",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -925,7 +925,7 @@
   "name": "Front Slit Kurti",
   "img": "https://images.pexels.com/photos/6311565/pexels-photo-6311565.jpeg",
   "price": 479,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -933,7 +933,7 @@
   "name": "Block Printed Kurti",
   "img": "https://images.pexels.com/photos/3651598/pexels-photo-3651598.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -941,7 +941,7 @@
   "name": "Dhoti Style Kurti",
   "img": "https://images.pexels.com/photos/7679858/pexels-photo-7679858.jpeg",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -949,7 +949,7 @@
   "name": "Kaftan Style Kurti",
   "img": "https://images.pexels.com/photos/8090224/pexels-photo-8090224.jpeg",
   "price": 699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -957,7 +957,7 @@
   "name": "Designer Floor Length Gown",
   "img": "https://images.pexels.com/photos/6843575/pexels-photo-6843575.jpeg",
   "price": 1499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -965,7 +965,7 @@
   "name": "Net Embroidered Anarkali",
   "img": "https://images.pexels.com/photos/5704720/pexels-photo-5704720.jpeg",
   "price": 999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -973,7 +973,7 @@
   "name": "Georgette Anarkali Suit",
   "img": "https://images.pexels.com/photos/6043587/pexels-photo-6043587.jpeg",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -981,7 +981,7 @@
   "name": "Silk Anarkali Dress",
   "img": "https://images.pexels.com/photos/5704721/pexels-photo-5704721.jpeg",
   "price": 1199,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -989,7 +989,7 @@
   "name": "Long Gown for Party",
   "img": "https://images.pexels.com/photos/6843576/pexels-photo-6843576.jpeg",
   "price": 1399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -997,7 +997,7 @@
   "name": "Cotton Palazzo Pant Set",
   "img": "https://images.pexels.com/photos/5886041/pexels-photo-5886041.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1005,7 +1005,7 @@
   "name": "Printed Palazzo Suit",
   "img": "https://images.pexels.com/photos/7679641/pexels-photo-7679641.jpeg",
   "price": 599,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1013,7 +1013,7 @@
   "name": "Rayon Palazzo with Kurti",
   "img": "https://images.pexels.com/photos/9558716/pexels-photo-9558716.jpeg",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1021,7 +1021,7 @@
   "name": "Designer Palazzo Combo",
   "img": "https://images.pexels.com/photos/8088395/pexels-photo-8088395.jpeg",
   "price": 699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1029,7 +1029,7 @@
   "name": "Flared Palazzo Set",
   "img": "https://images.pexels.com/photos/5886042/pexels-photo-5886042.jpeg",
   "price": 629,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1037,7 +1037,7 @@
   "name": "Wide Leg Palazzo Suit",
   "img": "https://images.pexels.com/photos/7679642/pexels-photo-7679642.jpeg",
   "price": 579,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1061,7 +1061,7 @@
   "name": "Traditional Wedding Lehenga",
   "img": "https://images.pexels.com/photos/8148578/pexels-photo-8148578.jpeg",
   "price": 3499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1069,7 +1069,7 @@
   "name": "Embroidered Lehenga",
   "img": "https://images.pexels.com/photos/3621954/pexels-photo-3621954.jpeg",
   "price": 2799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1085,7 +1085,7 @@
   "name": "Black Party Dress",
   "img": "https://images.pexels.com/photos/1926620/pexels-photo-1926620.jpeg",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1093,7 +1093,7 @@
   "name": "Summer Beach Dress",
   "img": "https://images.pexels.com/photos/985635/pexels-photo-985635.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1101,7 +1101,7 @@
   "name": "Evening Cocktail Dress",
   "img": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg",
   "price": 899,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1109,7 +1109,7 @@
   "name": "Bodycon Party Dress",
   "img": "https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg",
   "price": 749,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1117,7 +1117,7 @@
   "name": "Midi Office Dress",
   "img": "https://images.pexels.com/photos/2584269/pexels-photo-2584269.jpeg",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1125,7 +1125,7 @@
   "name": "Printed Summer Dress",
   "img": "https://images.pexels.com/photos/1926621/pexels-photo-1926621.jpeg",
   "price": 499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1133,7 +1133,7 @@
   "name": "Blue Denim Boyfriend Jeans",
   "img": "https://images.pexels.com/photos/603022/pexels-photo-603022.jpeg",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1141,7 +1141,7 @@
   "name": "Black Ripped Jeans",
   "img": "https://images.pexels.com/photos/1346187/pexels-photo-1346187.jpeg",
   "price": 749,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1149,7 +1149,7 @@
   "name": "Wide Leg Denim Jeans",
   "img": "https://images.pexels.com/photos/914668/pexels-photo-914668.jpeg",
   "price": 849,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1157,7 +1157,7 @@
   "name": "Formal Office Blazer",
   "img": "https://images.pexels.com/photos/1311590/pexels-photo-1311590.jpeg",
   "price": 1299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1165,7 +1165,7 @@
   "name": "Long Coat Blazer",
   "img": "https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg",
   "price": 1499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1173,7 +1173,7 @@
   "name": "Crop Top White",
   "img": "https://images.pexels.com/photos/2690323/pexels-photo-2690323.jpeg",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1181,7 +1181,7 @@
   "name": "Halter Neck Crop Top",
   "img": "https://images.pexels.com/photos/2300334/pexels-photo-2300334.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1189,7 +1189,7 @@
   "name": "Wide Leg Palazzo Pants",
   "img": "https://images.pexels.com/photos/3755706/pexels-photo-3755706.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1197,7 +1197,7 @@
   "name": "Blue Striped Shirt",
   "img": "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1213,7 +1213,7 @@
   "name": "Checked Formal Shirt",
   "img": "https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg",
   "price": 649,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1229,7 +1229,7 @@
   "name": "Black Party Shirt",
   "img": "https://images.pexels.com/photos/1484804/pexels-photo-1484804.jpeg",
   "price": 799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1245,7 +1245,7 @@
   "name": "V-Neck Plain T-Shirt",
   "img": "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg",
   "price": 299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1253,7 +1253,7 @@
   "name": "Printed Graphic T-Shirt",
   "img": "https://images.pexels.com/photos/1232459/pexels-photo-1232459.jpeg",
   "price": 349,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1261,7 +1261,7 @@
   "name": "Polo Collar T-Shirt",
   "img": "https://images.pexels.com/photos/1261820/pexels-photo-1261820.jpeg",
   "price": 399,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1269,7 +1269,7 @@
   "name": "Cotton Track Pants",
   "img": "https://images.pexels.com/photos/2112648/pexels-photo-2112648.jpeg",
   "price": 449,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1277,7 +1277,7 @@
   "name": "Jogger Pants",
   "img": "https://images.pexels.com/photos/1448665/pexels-photo-1448665.jpeg",
   "price": 549,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1285,7 +1285,7 @@
   "name": "iPhone 15 Pro 128GB",
   "img": "https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg",
   "price": 119900,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1293,7 +1293,7 @@
   "name": "Sony WH-1000XM5",
   "img": "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg",
   "price": 29990,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1301,7 +1301,7 @@
   "name": "Bose QuietComfort Ultra",
   "img": "https://images.pexels.com/photos/3587478/pexels-photo-3587478.jpeg",
   "price": 32990,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1309,7 +1309,7 @@
   "name": "JBL Flip 6 Bluetooth Speaker",
   "img": "https://images.pexels.com/photos/8000623/pexels-photo-8000623.jpeg",
   "price": 9999,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1317,7 +1317,7 @@
   "name": "Logitech MX Master 3S Mouse",
   "img": "https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg",
   "price": 8995,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_with_matching_images.py",

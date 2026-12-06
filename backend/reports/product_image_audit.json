@@ -1,0 +1,1370 @@
+{
+  "audited_at": "2026-12-06T05:42:20.444288+00:00",
+  "total_products": 118,
+  "passed": 98,
+  "flagged": 20,
+  "broken_urls": 0,
+  "unverified_legacy_seed": 20,
+  "duplicate_images": 0,
+  "categories": {
+    "Beauty and personal care": 5,
+    "Kurtis and suits": 16,
+    "Shoes and footwear": 4,
+    "Women Western": 6,
+    "Electronics": 12,
+    "Kids": 4,
+    "Men": 7,
+    "Home and kitchen": 5,
+    "Sarees": 9,
+    "Bags and accessories": 4,
+    "Jewellery": 10,
+    "Grocery and daily essentials": 8,
+    "Books and stationery": 8,
+    "Watches": 5,
+    "Sports & Fitness": 3,
+    "Car & Motorbike": 3,
+    "Pet Supplies": 3,
+    "Musical Instruments": 3,
+    "Lingerie": 3
+  },
+  "products": [
+    {
+      "product_id": "RP-0209",
+      "name": "Makeup Brushes Set",
+      "category": "Beauty and personal care",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "d02391b1803bd0a1",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0188",
+      "name": "Anarkali Suit",
+      "category": "Kurtis and suits",
+      "brand": "Nila Atelier",
+      "image_url": "https://images.pexels.com/photos/34351520/pexels-photo-34351520.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "48315d2fe530e5cb",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0216",
+      "name": "Running Shoes",
+      "category": "Shoes and footwear",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "f72bfb19bf3d7349",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0193",
+      "name": "Evening Dress",
+      "category": "Women Western",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.pexels.com/photos/33732377/pexels-photo-33732377.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "10eb3cb4723a24fb",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0180",
+      "name": "Printed Kurti Set",
+      "category": "Kurtis and suits",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.pexels.com/photos/20702674/pexels-photo-20702674.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "00c3b2c286065e2c",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0204",
+      "name": "Sony WF-1000XM5",
+      "category": "Electronics",
+      "brand": "Saffron Lane",
+      "image_url": "https://images.unsplash.com/photo-1615281612781-4b972bd4e3fe?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "3d2b204321bf306c",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0203",
+      "name": "Realme Buds Air 5 Pro",
+      "category": "Electronics",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b035854470283348",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0187",
+      "name": "Festive Lehenga Set",
+      "category": "Kurtis and suits",
+      "brand": "Shree Creations",
+      "image_url": "https://images.pexels.com/photos/1139450/pexels-photo-1139450.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "eb0b03c160dc6159",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0201",
+      "name": "Kids Jeans",
+      "category": "Kids",
+      "brand": "Krishna Collections",
+      "image_url": "https://images.unsplash.com/photo-1632337948797-ba161d29532b?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b2e7f1681ca5858d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0186",
+      "name": "Traditional Lehenga",
+      "category": "Kurtis and suits",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.pexels.com/photos/29354362/pexels-photo-29354362.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "94b9d5df7aee9d00",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0184",
+      "name": "Embroidered Lehenga",
+      "category": "Kurtis and suits",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "ba9d684adab6c930",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0194",
+      "name": "Casual Cotton Shirt",
+      "category": "Men",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "5046a069e1f3a8f2",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0206",
+      "name": "Non-Stick Pan Set",
+      "category": "Home and kitchen",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1556910633-5099dc3971e8?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "796324d0419ef2fb",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0171",
+      "name": "Traditional Saree",
+      "category": "Sarees",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1641699862936-be9f49b1c38d?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "5f37199be6ff0304",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0217",
+      "name": "Formal Shoes",
+      "category": "Shoes and footwear",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "69ac26f9acc2854a",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0214",
+      "name": "Crossbody Bag",
+      "category": "Bags and accessories",
+      "brand": "Nila Atelier",
+      "image_url": "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "d159f87988ea26a1",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0198",
+      "name": "Kids T-Shirt",
+      "category": "Kids",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1622218286192-95f6a20083c7?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "0c38ad54280bb83f",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0189",
+      "name": "Palazzo Suit Set",
+      "category": "Kurtis and suits",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.pexels.com/photos/34381013/pexels-photo-34381013.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "2327278f63927f80",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0196",
+      "name": "Striped Shirt",
+      "category": "Men",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1624835567150-0c530a20d8cc?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b752ec58eabbc941",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0215",
+      "name": "Casual Sneakers",
+      "category": "Shoes and footwear",
+      "brand": "Mogra Works",
+      "image_url": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "18e09be1b3240016",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0202",
+      "name": "Boat Airdopes 141",
+      "category": "Electronics",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "4f6ceff71257372b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0172",
+      "name": "Embroidered Silk Saree",
+      "category": "Sarees",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.pexels.com/photos/27155552/pexels-photo-27155552.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "b49128851937c9c6",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0175",
+      "name": "White Printed Kurti",
+      "category": "Kurtis and suits",
+      "brand": "Indigo House",
+      "image_url": "https://images.unsplash.com/photo-1745313452052-0e4e341f326c?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "242e5aa9c7d6aaa3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0205",
+      "name": "Stainless Steel Cookware Set",
+      "category": "Home and kitchen",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1584990347193-6bebebfeaeee?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "2c1b44a8fc61722d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0200",
+      "name": "Girls Dress",
+      "category": "Kids",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1604467794349-0b74285de7e7?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "8659bc1159fb18a5",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0170",
+      "name": "Chiffon Wedding Saree",
+      "category": "Sarees",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1609748340041-f5d61e061ebc?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "0dc51f31ac1a0387",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0210",
+      "name": "Lipstick Set",
+      "category": "Beauty and personal care",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1620464003286-a5b0d79f32c2?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "edb1b806c96e3333",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0211",
+      "name": "Skincare Combo",
+      "category": "Beauty and personal care",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.pexels.com/photos/4716578/pexels-photo-4716578.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "d59a23c3294935f3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0174",
+      "name": "Floral Cotton Kurti",
+      "category": "Kurtis and suits",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1741847639057-b51a25d42892?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "a046510832fd660b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0212",
+      "name": "Designer Handbag",
+      "category": "Bags and accessories",
+      "brand": "Indigo House",
+      "image_url": "https://images.unsplash.com/photo-1705909237050-7a7625b47fac?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "cb4a40fde462d52a",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0182",
+      "name": "Green Wedding Lehenga",
+      "category": "Kurtis and suits",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1619715613791-89d35b51ff81?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "68e2d4e1ed5da855",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0213",
+      "name": "Shoulder Bag",
+      "category": "Bags and accessories",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1682745230951-8a5aa9a474a0?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "c61b384b60c8ff24",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0207",
+      "name": "Pressure Cooker",
+      "category": "Home and kitchen",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1584990347163-2b86b71390d6?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b802a29b9f535f0f",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0169",
+      "name": "Georgette Floral Saree",
+      "category": "Sarees",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "3fc76491abfd3dc2",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0183",
+      "name": "Designer Lehenga Choli",
+      "category": "Kurtis and suits",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1746372283841-dbb3838f9935?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "c28a36690eae862d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0173",
+      "name": "Wedding Silk Saree",
+      "category": "Sarees",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.pexels.com/photos/29351977/pexels-photo-29351977.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "617fbc8feae718c8",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0191",
+      "name": "Party Dress",
+      "category": "Women Western",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1753192104606-317fb6423d03?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "f532d402e047da60",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0208",
+      "name": "Kitchen Utensils Set",
+      "category": "Home and kitchen",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1556910148-3adb7f0c665a?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "ea3c698216bc5c05",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0197",
+      "name": "Black Jeans",
+      "category": "Men",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "06c67300721e894d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0199",
+      "name": "Boys Shirt",
+      "category": "Kids",
+      "brand": "Mogra Works",
+      "image_url": "https://images.unsplash.com/photo-1601925240970-98447486fcdb?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b2bd15fff610bc84",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0185",
+      "name": "Party Wear Lehenga",
+      "category": "Kurtis and suits",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1759720883040-af9be070929e?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "8841eab221583502",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0167",
+      "name": "Designer Party Saree",
+      "category": "Sarees",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1692992193981-d3d92fabd9cb?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "a19cac3fc5f9b86f",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0168",
+      "name": "Cotton Printed Saree",
+      "category": "Sarees",
+      "brand": "Saffron Lane",
+      "image_url": "https://images.unsplash.com/photo-1618901185975-d59f7091bcfe?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "0309f1493c060f79",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0166",
+      "name": "Kanjivaram Silk Saree",
+      "category": "Sarees",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1742287721821-ddf522b3f37b?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "1b8c0f78d8e4038b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0190",
+      "name": "Casual Summer Dress",
+      "category": "Women Western",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1753192104240-209f3fb568ef?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b8885510521b8b6f",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0178",
+      "name": "Casual Daily Kurti",
+      "category": "Kurtis and suits",
+      "brand": "Veda Botanics",
+      "image_url": "https://images.pexels.com/photos/28512776/pexels-photo-28512776.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "00af07581ef3263b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0192",
+      "name": "Floral Maxi Dress",
+      "category": "Women Western",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1753192108606-b4a2bc9e5661?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "d16919b694773941",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0195",
+      "name": "Formal White Shirt",
+      "category": "Men",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1589234217365-08d3e0e5cf42?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "b0439e54242d8e4b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0176",
+      "name": "Maroon Designer Kurti",
+      "category": "Kurtis and suits",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1708534419572-6e6614a53ca1?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "529804a029b27c86",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0165",
+      "name": "Banarasi Silk Saree",
+      "category": "Sarees",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1742287724816-4a8a1cc7ad5c?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "cc6906cdeb71ffbd",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0177",
+      "name": "Green Ethnic Kurti",
+      "category": "Kurtis and suits",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1597983073750-16f5ded1321f?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "ea7e0c1dcd99aebc",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0179",
+      "name": "Party Wear Kurti",
+      "category": "Kurtis and suits",
+      "brand": "StyleKart",
+      "image_url": "https://images.pexels.com/photos/28213774/pexels-photo-28213774.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "feee96641fc9e052",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP-0181",
+      "name": "Bridal Red Lehenga",
+      "category": "Kurtis and suits",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=600&h=600&fit=crop&crop=entropy&auto=format&q=75",
+      "http_status": 200,
+      "sha256": "9659098df17f75ac",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0001",
+      "name": "Gold Plated Jhumka Earrings",
+      "category": "Jewellery",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "df6cd7b4d731eaa3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0002",
+      "name": "Kundan Pearl Choker Necklace Set",
+      "category": "Jewellery",
+      "brand": "Kora Studio",
+      "image_url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "5f61217731f184be",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0003",
+      "name": "Minimalist Rose Gold Solitaire Ring",
+      "category": "Jewellery",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "9b7aa83a7f64bdf8",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0004",
+      "name": "Handcrafted Charm Bracelet",
+      "category": "Jewellery",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "eab45107cf1fb6e4",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0005",
+      "name": "Layered Gold Chain Pendant",
+      "category": "Jewellery",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "2db579416fe5f22d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0006",
+      "name": "Classic Pearl Stud Earrings",
+      "category": "Jewellery",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "4adc58e1af47aa4e",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0007",
+      "name": "Traditional Ethnic Bangle Set",
+      "category": "Jewellery",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "f44fe4f3da8dfb9c",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0008",
+      "name": "Crystal Stone Cocktail Ring",
+      "category": "Jewellery",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "97892f833a02cdc4",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0009",
+      "name": "Festive Gold Pendant Necklace",
+      "category": "Jewellery",
+      "brand": "Shree Creations",
+      "image_url": "https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "2b1fb100c14bad5e",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0010",
+      "name": "Bohemian Drop Earrings",
+      "category": "Jewellery",
+      "brand": "Kora Studio",
+      "image_url": "https://images.pexels.com/photos/1413420/pexels-photo-1413420.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "2e1787dea495b739",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0011",
+      "name": "Assam Premium Loose Leaf Tea 500g",
+      "category": "Grocery and daily essentials",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "40fbf7195317c86d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0012",
+      "name": "Roasted Arabica Filter Coffee 250g",
+      "category": "Grocery and daily essentials",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "baef0544858dc7c3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0013",
+      "name": "Raw Forest Organic Honey 500g",
+      "category": "Grocery and daily essentials",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "f6af70fecfcee043",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0014",
+      "name": "California Roasted Almonds 500g",
+      "category": "Grocery and daily essentials",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "90c72eaf1ae4f367",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0015",
+      "name": "Indian Whole Spices Masala Combo",
+      "category": "Grocery and daily essentials",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "fe5865fdc048ef25",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0016",
+      "name": "Cold Pressed Extra Virgin Olive Oil 500ml",
+      "category": "Grocery and daily essentials",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "37547e9a65e04d12",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0017",
+      "name": "Himalayan Green Tea Leaves 200g",
+      "category": "Grocery and daily essentials",
+      "brand": "Kora Studio",
+      "image_url": "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "d56a9587f4415359",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0018",
+      "name": "Mixed Trail Nuts & Berries 400g",
+      "category": "Grocery and daily essentials",
+      "brand": "Shree Creations",
+      "image_url": "https://images.pexels.com/photos/1295572/pexels-photo-1295572.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "c5f7db5c6b9d9d4d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0019",
+      "name": "Hardcover A5 Ruled Journal Notebook",
+      "category": "Books and stationery",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "5c2e318c9b53f69f",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0020",
+      "name": "Executive Metal Fountain Pen Set",
+      "category": "Books and stationery",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "838032ee4fae241b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0021",
+      "name": "Premium Artist Sketchbook 160 GSM",
+      "category": "Books and stationery",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "99a5f69e7335f45e",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0022",
+      "name": "Daily Productivity Planner Diary 2026",
+      "category": "Books and stationery",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "e6c5502047393b3d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0023",
+      "name": "24-Shade Colour Pencils Studio Pack",
+      "category": "Books and stationery",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "66bce675f97a40fb",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0024",
+      "name": "Bestseller Classic Fiction Collection",
+      "category": "Books and stationery",
+      "brand": "Kora Studio",
+      "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "11b5f0a192a57bc4",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0025",
+      "name": "Minimalist Desk Stationery Organizer Kit",
+      "category": "Books and stationery",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.pexels.com/photos/4226894/pexels-photo-4226894.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "d15914df1df25aa3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP2-0026",
+      "name": "Spiral Dotted Bullet Journal Set of 2",
+      "category": "Books and stationery",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.pexels.com/photos/733857/pexels-photo-733857.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+      "http_status": 200,
+      "sha256": "1bc10fa418bf6dd3",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0001",
+      "name": "Minimalist Leather Strap Analog Watch",
+      "category": "Watches",
+      "brand": "StyleKart",
+      "image_url": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "9477bc5028af3972",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0002",
+      "name": "Stainless Steel Chronograph Watch",
+      "category": "Watches",
+      "brand": "NovaTech Audio",
+      "image_url": "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "b01ba41ec1423cc6",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0003",
+      "name": "Rose Gold Mesh Strap Watch",
+      "category": "Watches",
+      "brand": "Nila Atelier",
+      "image_url": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "f1aa0104a4955e3b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0004",
+      "name": "AMOLED Fitness Smartwatch Pro",
+      "category": "Watches",
+      "brand": "NovaTech Audio",
+      "image_url": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "22341b1bac5ee4be",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0005",
+      "name": "Classic Black Dial Dress Watch",
+      "category": "Watches",
+      "brand": "Indigo House",
+      "image_url": "https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "1defc7eaad1e03a8",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0006",
+      "name": "Hex Rubber Coated Dumbbell Pair",
+      "category": "Sports & Fitness",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "885b8ec4aea886f0",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0007",
+      "name": "Insulated Stainless Steel Gym Bottle",
+      "category": "Sports & Fitness",
+      "brand": "Aura Living",
+      "image_url": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "3f39ba1f38880b61",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0008",
+      "name": "All-Weather Training Football Size 5",
+      "category": "Sports & Fitness",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "19fa782d3322b66a",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0009",
+      "name": "Full-Face Matte Black Riding Helmet",
+      "category": "Car & Motorbike",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "4308f1ae1daa7f1e",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0010",
+      "name": "Microfiber Car Cleaning Cloth Kit",
+      "category": "Car & Motorbike",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "178cdf2a4ecc4102",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0011",
+      "name": "Magnetic Dashboard Car Phone Mount",
+      "category": "Car & Motorbike",
+      "brand": "NovaTech Audio",
+      "image_url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "53e511c2d869c967",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0012",
+      "name": "Adjustable Nylon Dog Harness & Leash",
+      "category": "Pet Supplies",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "95110dc66defbd5d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0013",
+      "name": "Anti-Skid Stainless Steel Pet Bowl Set",
+      "category": "Pet Supplies",
+      "brand": "Aura Living",
+      "image_url": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "b6610c8c041b4e03",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0014",
+      "name": "Cozy Plush Cat & Small Pet Bed",
+      "category": "Pet Supplies",
+      "brand": "Mogra Works",
+      "image_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "15b21a29437d4919",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0015",
+      "name": "38-Inch Acoustic Wooden Guitar",
+      "category": "Musical Instruments",
+      "brand": "Saffron Lane",
+      "image_url": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "8a3ea42e0ecf978d",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0016",
+      "name": "61-Key Portable Electronic Keyboard",
+      "category": "Musical Instruments",
+      "brand": "NovaTech Audio",
+      "image_url": "https://images.unsplash.com/photo-1552422535-c45813c61732?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "a10648af13ef930b",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0017",
+      "name": "Concert Soprano Ukulele Natural Wood",
+      "category": "Musical Instruments",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "770bce624edc2453",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0018",
+      "name": "Soft Cotton Printed Loungewear Set",
+      "category": "Lingerie",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "2826d6735d085cc5",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "RP3-0019",
+      "name": "Satin Comfort Sleepwear Pyjama Set",
+      "category": "Lingerie",
+      "brand": "Kora Studio",
+      "image_url": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "1b95f91a1e7c0cd8",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "RP3-0020",
+      "name": "Breathable Seamless Cotton Lounge Top",
+      "category": "Lingerie",
+      "brand": "Veda Botanics",
+      "image_url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=600&fit=crop&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "504436c145e51667",
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "product_id": "VM-0001",
+      "name": "Casual Top",
+      "category": "Women Western",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "04afd759b6ea6aa2",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0002",
+      "name": "Crop Top",
+      "category": "Women Western",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "195cff537a1d1127",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0003",
+      "name": "Blue Casual Shirt",
+      "category": "Men",
+      "brand": "StyleKart",
+      "image_url": "https://images.unsplash.com/photo-1602810320073-1230c46d89d4?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "c504f67cfe68408b",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0004",
+      "name": "Round Neck T-Shirt",
+      "category": "Men",
+      "brand": "Meera Textiles",
+      "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "1b36c9a490dd7e60",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0005",
+      "name": "Polo T-Shirt",
+      "category": "Men",
+      "brand": "Urban Bazaar",
+      "image_url": "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "f114a25842989a45",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0006",
+      "name": "iPhone 15 Pro Max 256GB",
+      "category": "Electronics",
+      "brand": "Krishna Collections",
+      "image_url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "8ffa952b99bb0f42",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0007",
+      "name": "iPhone 14 Pro 256GB",
+      "category": "Electronics",
+      "brand": "Fab Deals India",
+      "image_url": "https://images.unsplash.com/photo-1634403665481-74948d815f03?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "793efebc605f9593",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0008",
+      "name": "iPhone 13 128GB",
+      "category": "Electronics",
+      "brand": "Indigo House",
+      "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "4256b1fbaf68de66",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0009",
+      "name": "Apple AirPods Pro 2nd Gen",
+      "category": "Electronics",
+      "brand": "Nila Atelier",
+      "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "ffbd8988a8b2de80",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0010",
+      "name": "iPad Air 5th Gen 256GB",
+      "category": "Electronics",
+      "brand": "Saffron Lane",
+      "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "edfbe6b803f25560",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0011",
+      "name": "Apple Watch Series 9",
+      "category": "Electronics",
+      "brand": "Mogra Works",
+      "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "026f5652f8d84080",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0012",
+      "name": "Samsung Galaxy Watch 6",
+      "category": "Electronics",
+      "brand": "Tara Craft",
+      "image_url": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "4a4f9cfd2c401729",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0013",
+      "name": "Power Bank 20000mAh",
+      "category": "Electronics",
+      "brand": "Veda Botanics",
+      "image_url": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "745efdc2acbae1ed",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0014",
+      "name": "Wireless Mouse",
+      "category": "Electronics",
+      "brand": "NovaTech Audio",
+      "image_url": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "2d656dad8b2a6894",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0015",
+      "name": "Dinner Set",
+      "category": "Home and kitchen",
+      "brand": "Aura Living",
+      "image_url": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "9101872b4274a777",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0016",
+      "name": "Complete Makeup Kit",
+      "category": "Beauty and personal care",
+      "brand": "Kora Studio",
+      "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "57420ea1fedbd644",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0017",
+      "name": "Face Cream",
+      "category": "Beauty and personal care",
+      "brand": "Shree Creations",
+      "image_url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "5dfaaa8a37c911f9",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0018",
+      "name": "Leather Handbag",
+      "category": "Bags and accessories",
+      "brand": "Aarav Enterprises",
+      "image_url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "e4d134674158cc87",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    },
+    {
+      "product_id": "VM-0019",
+      "name": "Sports Shoes",
+      "category": "Shoes and footwear",
+      "brand": "StyleKart",
+      "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop&crop=entropy&auto=format&q=80",
+      "http_status": 200,
+      "sha256": "b9957ee2c1e81080",
+      "issues": [
+        "unverified_legacy_seed_source"
+      ],
+      "status": "FLAGGED"
+    }
+  ]
+}

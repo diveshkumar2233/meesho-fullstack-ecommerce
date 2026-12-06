@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Heart, Star } from 'lucide-react';
+import { Heart, Star, ImageOff } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import './ProductCard.css';
 
@@ -9,6 +9,7 @@ const formatINR = (n) => Number(n || 0).toLocaleString('en-IN');
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const { addToWishlist, isInWishlist, removeFromWishlist } = useCart();
+  const [imgFailed, setImgFailed] = useState(false);
 
   const handleWishlistClick = (e) => {
     e.stopPropagation();
@@ -39,7 +40,29 @@ const ProductCard = ({ product }) => {
       onKeyDown={(e) => e.key === 'Enter' && navigate(`/product/${encodeURIComponent(product.id || name)}`)}
     >
       <div className="ms-card__img">
-        <img src={image} alt={name} loading="lazy" />
+        {image && !imgFailed ? (
+          <img src={image} alt={name} loading="lazy" onError={() => setImgFailed(true)} />
+        ) : (
+          <div
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+              color: '#8b8ba3',
+              fontSize: 12,
+              background: '#f5f4f8',
+            }}
+            role="img"
+            aria-label="Image unavailable"
+          >
+            <ImageOff size={24} />
+            <span>Image unavailable</span>
+          </div>
+        )}
         <button
           type="button"
           className={`ms-card__wish ${wished ? 'is-active' : ''}`}
