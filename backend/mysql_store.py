@@ -13,10 +13,18 @@ TABLES = "products categories users orders addresses coupons sellers seller_revi
 
 
 def connect():
-    return pymysql.connect(host=os.environ["MYSQL_HOST"], port=int(os.environ["MYSQL_PORT"]),
-                           user=os.environ["MYSQL_USER"], password=os.environ["MYSQL_PASSWORD"],
-                           database=os.environ["MYSQL_DATABASE"], charset="utf8mb4",
-                           client_flag=CLIENT.FOUND_ROWS)
+    kwargs = dict(
+        host=os.environ["MYSQL_HOST"],
+        port=int(os.environ.get("MYSQL_PORT", "3306")),
+        user=os.environ["MYSQL_USER"],
+        password=os.environ["MYSQL_PASSWORD"],
+        database=os.environ["MYSQL_DATABASE"],
+        charset="utf8mb4",
+        client_flag=CLIENT.FOUND_ROWS,
+    )
+    if os.getenv("MYSQL_SSL", "").lower() in ("1", "true", "yes"):
+        kwargs["ssl"] = {"ssl": {}}
+    return pymysql.connect(**kwargs)
 
 
 def execute(statement, params=(), read=False):

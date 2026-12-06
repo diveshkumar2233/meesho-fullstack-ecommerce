@@ -244,42 +244,63 @@ mongosh
 
 ## 🚀 Running the Application
 
-### Method 1: Using Supervisor (Recommended for Production)
+### Method 1: One-Command Start (Windows PowerShell — Recommended)
 
-If you're on Emergent platform or have supervisor:
+Starts local MySQL (`3317`), FastAPI Backend (`8000`), and React Frontend (`3000`) automatically:
 
-```bash
-# Restart all services
-sudo supervisorctl restart all
-
-# Check status
-sudo supervisorctl status
-
-# View logs
-tail -f /var/log/supervisor/backend.err.log
-tail -f /var/log/supervisor/frontend.err.log
+```powershell
+cd "c:\Users\DIVESH KUMAR\OneDrive\Desktop\Ecomerce"
+.\meesho\start-local.ps1
 ```
 
-### Method 2: Manual Start (Development)
+### Method 2: Manual Start (2 Terminals)
 
-#### Terminal 1: Start Backend
+#### Terminal 1: Start Backend (Port 8000)
 
-```bash
+```powershell
 cd backend
-uvicorn server:app --reload --host 0.0.0.0 --port 8001
+# Using local workspace Python (or activate your venv: .\.venv\Scripts\python.exe)
+..\..\.local\python-official\python.exe -m uvicorn server:app --env-file .env --host 127.0.0.1 --port 8000
 ```
 
-✅ Backend will be available at: **http://localhost:8001**
-✅ API Documentation: **http://localhost:8001/docs**
+> **Windows Tip:** If you see `[WinError 10013]` or `[Errno 10048]`, port `8000` is already in use. Free it with:
+> `netstat -ano | findstr :8000` → `taskkill /PID <PID> /F`
 
-#### Terminal 2: Start Frontend
+✅ Backend API: **http://127.0.0.1:8000**  
+✅ Swagger Docs: **http://127.0.0.1:8000/docs**  
+✅ Health Check: **http://127.0.0.1:8000/api/health**
 
-```bash
+#### Terminal 2: Start Frontend (Port 3000)
+
+```powershell
 cd frontend
 yarn start
+# Or if yarn is not in PATH:
+# node node_modules/@craco/craco/dist/bin/craco.js start
 ```
 
-✅ Frontend will be available at: **http://localhost:3000**
+✅ Storefront Website: **http://127.0.0.1:3000**
+
+### Seed Verified Real-Photo Catalog (MySQL)
+
+```powershell
+cd backend
+..\..\.local\python-official\python.exe seed_real_photos.py
+..\..\.local\python-official\python.exe seed_remaining_categories.py
+..\..\.local\python-official\python.exe seed_departments_and_brands.py
+```
+
+### Run Automated Tests & Production Build
+
+```powershell
+# Backend API tests (9 tests)
+cd meesho
+..\.local\python-official\python.exe -m pytest tests\test_catalog_facets.py -v
+
+# Frontend production build
+cd meesho\frontend
+yarn build
+```
 
 ---
 
