@@ -137,6 +137,7 @@ function Reveal({ children, className = '' }) {
 
 export default function Home() {
   const [tiles, setTiles] = useState({});
+  const [brands, setBrands] = useState([]);
   const [trending, setTrending] = useState([]);
   const [trendingLoading, setTrendingLoading] = useState(true);
   const [topRated, setTopRated] = useState([]);
@@ -147,41 +148,22 @@ export default function Home() {
   const trendingRef = useRef(null);
   const countdown = useDealCountdown();
 
-  useEffect(() => {
-    let active = true;
-    Promise.all(
-      CATEGORIES.map(([key]) =>
-        fetch(`${API}?limit=1&category=${encodeURIComponent(key)}`)
-          .then((r) => (r.ok ? r.json() : { products: [] }))
-          .then((d) => [key, d.products?.[0]?.images?.[0] || ''])
-          .catch(() => [key, ''])
-      )
-    ).then((pairs) => active && setTiles(Object.fromEntries(pairs)));
-    return () => {
-      active = false;
-    };
-  }, []);
-
+  // Single fast API call for all homepage tiles, brands, trending, top rated, and essentials
   useEffect(() => {
     let active = true;
     setTrendingLoading(true);
-    fetch(`${API}?sort=popular&limit=12`)
-      .then((r) => (r.ok ? r.json() : { products: [] }))
+    fetch(`${API}/home-summary`)
+      .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (active) {
-          setTrending(d.products || []);
-          setTrendingLoading(false);
-        }
+        if (!active || !d) return;
+        setTiles(d.tiles || {});
+        setBrands(d.brands || []);
+        setTrending(d.trending || []);
+        setTopRated(d.top_rated || []);
+        setEssentials(d.essentials || []);
+        setTrendingLoading(false);
       })
       .catch(() => active && setTrendingLoading(false));
-    fetch(`${API}?sort=rating&limit=10`)
-      .then((r) => (r.ok ? r.json() : { products: [] }))
-      .then((d) => active && setTopRated(d.products || []))
-      .catch(() => {});
-    fetch(`${API}?category=${encodeURIComponent('Grocery and daily essentials')}&limit=8`)
-      .then((r) => (r.ok ? r.json() : { products: [] }))
-      .then((d) => active && setEssentials(d.products || []))
-      .catch(() => {});
     return () => {
       active = false;
     };
@@ -377,7 +359,7 @@ export default function Home() {
 
       {/* Brand Collections + Popular Brands Lavender Carousel */}
       <Reveal>
-        <BrandsSection tiles={tiles} />
+        <BrandsSection tiles={tiles} initialBrands={brands} />
       </Reveal>
 
       {/* Budget Store with Live Countdown */}

@@ -8,7 +8,7 @@ const API = process.env.REACT_APP_BACKEND_URL + '/api/catalog';
 const BRAND_CATEGORY_CARDS = [
   { label: 'Personal Care', category: 'Beauty and personal care' },
   { label: 'Electronics', category: 'Electronics' },
-  { label: 'Makeup', category: 'Beauty & Health' },
+  { label: 'Makeup & Skincare', category: 'Beauty and personal care' },
   { label: "Men's Fashion", category: 'Men' },
   { label: 'Bags', category: 'Bags and accessories' },
   { label: 'Footwear', category: 'Shoes and footwear' },
@@ -57,35 +57,25 @@ export function BrandWordmark({ name }) {
   );
 }
 
-export default function BrandsSection({ tiles = {} }) {
-  const [brands, setBrands] = useState([]);
-  const [extraTiles, setExtraTiles] = useState({});
+export default function BrandsSection({ tiles = {}, initialBrands = null }) {
+  const [brands, setBrands] = useState(initialBrands || []);
   const catTrackRef = useRef(null);
   const brandTrackRef = useRef(null);
 
   useEffect(() => {
+    if (initialBrands && initialBrands.length > 0) {
+      setBrands(initialBrands);
+      return;
+    }
     let active = true;
     fetch(`${API}/brands`)
       .then((r) => (r.ok ? r.json() : { brands: [] }))
       .then((d) => active && setBrands(d.brands || []))
       .catch(() => active && setBrands([]));
-
-    // Fetch images for categories not already in tiles
-    const missing = BRAND_CATEGORY_CARDS.map((c) => c.category).filter((c) => !tiles[c]);
-    if (missing.length) {
-      Promise.all(
-        missing.map((cat) =>
-          fetch(`${API}?limit=1&category=${encodeURIComponent(cat)}`)
-            .then((r) => (r.ok ? r.json() : { products: [] }))
-            .then((d) => [cat, d.products?.[0]?.images?.[0] || ''])
-            .catch(() => [cat, ''])
-        )
-      ).then((pairs) => active && setExtraTiles(Object.fromEntries(pairs)));
-    }
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialBrands]);
 
   const scrollRow = (ref, dir) => {
     if (ref.current) ref.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
@@ -114,7 +104,7 @@ export default function BrandsSection({ tiles = {} }) {
 
         <div className="ms-brand-cats__track" ref={catTrackRef}>
           {BRAND_CATEGORY_CARDS.map(({ label, category }) => {
-            const img = tiles[category] || extraTiles[category];
+            const img = tiles[category];
             return (
               <Link
                 key={label}

@@ -193,3 +193,38 @@ def list_brands():
         )
         brands = [{"name": r[0], "count": int(r[1]), "image": r[2]} for r in cur.fetchall() if r[0]]
     return {"brands": brands, "total": len(brands)}
+
+
+@router.get("/catalog/home-summary")
+def home_summary():
+    """Single-query-connection bundle for Homepage: category tiles, brands, trending, top rated, essentials."""
+    approved = "COALESCE(doc->>'$.approval_status','approved')='approved'"
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            f"SELECT category_key, MIN(doc->>'$.images[0]') FROM products WHERE {approved} AND category_key IS NOT NULL GROUP BY category_key"
+        )
+        tiles = {r[0]: r[1] for r in cur.fetchall() if r[0] and r[1]}
+
+        cur.execute(
+            f"SELECT doc->>'$.brand' AS b, COUNT(*) AS cnt, MIN(doc->>'$.images[0]') AS img "
+            f"FROM products WHERE {approved} AND doc->>'$.brand' IS NOT NULL AND doc->>'$.brand' != '' "
+            f"GROUP BY b ORDER BY cnt DESC, b ASC"
+        )
+        brands = [{"name": r[0], "count": int(r[1]), "image": r[2]} for r in cur.fetchall() if r[0]]
+
+        cur.execute(f"SELECT doc FROM products WHERE {approved} ORDER BY CAST(doc->>'$.reviews' AS UNSIGNED) DESC, seq LIMIT 12")
+        trending = [json.loads(r[0]) for r in cur.fetchall()]
+
+        cur.execute(f"SELECT doc FROM products WHERE {approved} ORDER BY CAST(doc->>'$.rating' AS DECIMAL(5,2)) DESC, seq LIMIT 10")
+        top_rated = [json.loads(r[0]) for r in cur.fetchall()]
+
+        cur.execute(f"SELECT doc FROM products WHERE {approved} AND LOWER(category_key)=LOWER(%s) ORDER BY seq DESC LIMIT 8", ("Grocery and daily essentials",))
+        essentials = [json.loads(r[0]) for r in cur.fetchall()]
+
+    return {
+        "tiles": tiles,
+        "brands": brands,
+        "trending": trending,
+        "top_rated": top_rated,
+        "essentials": essentials,
+    }
