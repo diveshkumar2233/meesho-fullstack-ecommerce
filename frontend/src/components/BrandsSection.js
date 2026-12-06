@@ -6,16 +6,16 @@ const API = process.env.REACT_APP_BACKEND_URL + '/api/catalog';
 
 // Exact 10 brand-category cards matching the purple-strip screenshot aesthetic
 const BRAND_CATEGORY_CARDS = [
-  { label: 'Personal Care', category: 'Beauty and personal care' },
-  { label: 'Electronics', category: 'Electronics' },
-  { label: 'Makeup & Skincare', category: 'Beauty and personal care' },
-  { label: "Men's Fashion", category: 'Men' },
-  { label: 'Bags', category: 'Bags and accessories' },
-  { label: 'Footwear', category: 'Shoes and footwear' },
-  { label: 'Watches', category: 'Watches' },
-  { label: 'Jewellery', category: 'Jewellery' },
-  { label: 'Ethnic Wear', category: 'Sarees' },
-  { label: 'Home Essentials', category: 'Home and kitchen' },
+  { label: 'Personal Care', category: 'Beauty and personal care', tileKey: 'Beauty and personal care' },
+  { label: 'Electronics', category: 'Electronics', tileKey: 'Electronics' },
+  { label: 'Makeup & Skincare', category: 'Beauty and personal care', tileKey: 'Makeup' },
+  { label: "Men's Fashion", category: 'Men', tileKey: 'Men' },
+  { label: 'Bags', category: 'Bags and accessories', tileKey: 'Bags and accessories' },
+  { label: 'Footwear', category: 'Shoes and footwear', tileKey: 'Shoes and footwear' },
+  { label: 'Watches', category: 'Watches', tileKey: 'Watches' },
+  { label: 'Jewellery', category: 'Jewellery', tileKey: 'Jewellery' },
+  { label: 'Ethnic Wear', category: 'Sarees', tileKey: 'Sarees' },
+  { label: 'Home Essentials', category: 'Home and kitchen', tileKey: 'Home and kitchen' },
 ];
 
 // Styled original wordmark palettes for each demonstration brand
@@ -103,8 +103,8 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
         </div>
 
         <div className="ms-brand-cats__track" ref={catTrackRef}>
-          {BRAND_CATEGORY_CARDS.map(({ label, category }) => {
-            const img = tiles[category];
+          {BRAND_CATEGORY_CARDS.map(({ label, category, tileKey }) => {
+            const img = tiles[tileKey] || tiles[category];
             return (
               <Link
                 key={label}

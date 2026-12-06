@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meesho-fullstack-storefront.onrender.com/sitemap.xml

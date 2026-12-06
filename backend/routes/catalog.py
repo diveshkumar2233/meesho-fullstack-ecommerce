@@ -213,11 +213,36 @@ def list_brands():
 def home_summary():
     """Single-query-connection bundle for Homepage: category tiles, brands, trending, top rated, essentials."""
     approved = "COALESCE(doc->>'$.approval_status','approved')='approved'"
+    # Prefer verified hero-grade product IDs for key storefront tiles so banners always look crisp
+    preferred_ids = {
+        "Sarees": "RP-0165",
+        "Kurtis and suits": "RP-0181",
+        "Women Western": "RP-0190",
+        "Men": "RP-0195",
+        "Kids": "RP-0198",
+        "Beauty and personal care": "RP-0211",
+        "Makeup": "RP-0210",
+        "Home and kitchen": "RP-0206",
+        "Electronics": "RP-0202",
+        "Bags and accessories": "RP-0212",
+        "Shoes and footwear": "RP-0216",
+    }
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
-            f"SELECT category_key, MIN(doc->>'$.images[0]') FROM products WHERE {approved} AND category_key IS NOT NULL GROUP BY category_key"
+            f"SELECT category_key, MAX(doc->>'$.images[0]') FROM products WHERE {approved} AND category_key IS NOT NULL GROUP BY category_key"
         )
         tiles = {r[0]: r[1] for r in cur.fetchall() if r[0] and r[1]}
+
+        # Override with verified preferred product photos where present in DB
+        placeholders = ",".join(["%s"] * len(preferred_ids))
+        cur.execute(
+            f"SELECT id, doc->>'$.images[0]' FROM products WHERE id IN ({placeholders})",
+            list(preferred_ids.values()),
+        )
+        by_id = {r[0]: r[1] for r in cur.fetchall() if r[1]}
+        for label, pid in preferred_ids.items():
+            if pid in by_id:
+                tiles[label] = by_id[pid]
 
         cur.execute(
             f"SELECT doc->>'$.brand' AS b, COUNT(*) AS cnt, MIN(doc->>'$.images[0]') AS img "

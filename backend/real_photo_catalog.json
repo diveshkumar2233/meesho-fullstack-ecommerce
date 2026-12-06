@@ -773,7 +773,7 @@
   "name": "Traditional Kanjeevaram Saree",
   "img": "https://images.pexels.com/photos/10309477/pexels-photo-10309477.jpeg",
   "price": 1799,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -821,7 +821,7 @@
   "name": "Pure Silk Saree",
   "img": "https://images.pexels.com/photos/10309478/pexels-photo-10309478.jpeg",
   "price": 1699,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1045,7 +1045,7 @@
   "name": "Designer Lehenga Set",
   "img": "https://images.pexels.com/photos/10309479/pexels-photo-10309479.jpeg",
   "price": 2499,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1077,7 +1077,7 @@
   "name": "Heavy Work Lehenga",
   "img": "https://images.pexels.com/photos/10309480/pexels-photo-10309480.jpeg",
   "price": 3299,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
@@ -1237,7 +1237,7 @@
   "name": "Round Neck T-Shirt",
   "img": "https://images.pexels.com/photos/1021693/pexels-photo-1021693.jpeg",
   "price": 249,
-  "ok": true
+  "ok": false
  },
  {
   "file": "seed_unique_products.py",
