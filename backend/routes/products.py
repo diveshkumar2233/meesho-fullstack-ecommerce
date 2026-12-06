@@ -4,8 +4,6 @@ from mysql_store import Database
 from models.product import Product, ProductCreate, ProductUpdate
 from middleware.auth import get_current_user
 from datetime import datetime
-import bson
-from bson import json_util
 import json
 from fastapi.encoders import jsonable_encoder
 
