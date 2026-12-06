@@ -70,8 +70,11 @@ export function BrandLogoCard({ brand, pageMode = false }) {
 
 export default function BrandsSection({ tiles = {}, initialBrands = null }) {
   const [brands, setBrands] = useState(initialBrands || []);
+  const [direction, setDirection] = useState('rtl'); // 'rtl' | 'ltr'
+  const [manualPaused, setManualPaused] = useState(false);
   const catTrackRef = useRef(null);
   const brandViewportRef = useRef(null);
+  const resumeTimerRef = useRef(null);
 
   useEffect(() => {
     if (initialBrands && initialBrands.length > 0) {
@@ -88,8 +91,22 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
     };
   }, [initialBrands]);
 
+  useEffect(() => () => clearTimeout(resumeTimerRef.current), []);
+
+  const pauseBriefly = () => {
+    setManualPaused(true);
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setManualPaused(false), 2600);
+  };
+
   const scrollRow = (ref, dir) => {
-    if (ref.current) ref.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    if (ref.current) ref.current.scrollBy({ left: dir * 300, behavior: 'smooth' });
+  };
+
+  const stepBrands = (dir) => {
+    setDirection(dir > 0 ? 'rtl' : 'ltr');
+    pauseBriefly();
+    scrollRow(brandViewportRef, dir);
   };
 
   // Duplicate brands for seamless infinite horizontal carousel loop
@@ -148,23 +165,27 @@ export default function BrandsSection({ tiles = {}, initialBrands = null }) {
             <button
               type="button"
               aria-label="Scroll brands left"
-              onClick={() => scrollRow(brandViewportRef, -1)}
+              onClick={() => stepBrands(-1)}
             >
               <ChevronLeft size={18} />
             </button>
             <button
               type="button"
               aria-label="Scroll brands right"
-              onClick={() => scrollRow(brandViewportRef, 1)}
+              onClick={() => stepBrands(1)}
             >
               <ChevronRight size={18} />
             </button>
           </div>
         </div>
 
-        <div className="ms-pop-brands__strip">
+        <div
+          className={`ms-pop-brands__strip ${manualPaused ? 'is-manual-paused' : ''}`}
+          onTouchStart={() => setManualPaused(true)}
+          onTouchEnd={pauseBriefly}
+        >
           <div className="ms-pop-brands__viewport" ref={brandViewportRef}>
-            <div className="ms-pop-brands__marquee">
+            <div className={`ms-pop-brands__marquee is-${direction}`}>
               {loopBrands.map((b, idx) => (
                 <BrandLogoCard key={`${b.id || b.name}-${idx}`} brand={b} />
               ))}
