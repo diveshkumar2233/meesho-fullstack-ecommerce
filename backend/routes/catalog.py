@@ -115,12 +115,26 @@ def facets(
             if key == "subcategory":
                 counts["subcategory"] = dict(rows)
 
-        for key in ("colors", "sizes"):
-            cur.execute(
-                f"SELECT DISTINCT j.val FROM products JOIN JSON_TABLE(doc,'$.{key}[*]' COLUMNS(val VARCHAR(191) PATH '$')) j WHERE {scope_where} ORDER BY j.val",
-                scope_args,
-            )
-            values[key] = [r[0] for r in cur.fetchall() if r[0]]
+        # Collect colors & sizes in Python (compatible with both MySQL 8 and TiDB Cloud)
+        cur.execute(
+            f"SELECT doc->>'$.colors', doc->>'$.sizes' FROM products WHERE {scope_where}",
+            scope_args,
+        )
+        color_set, size_set = set(), set()
+        for c_raw, s_raw in cur.fetchall():
+            for raw, target in ((c_raw, color_set), (s_raw, size_set)):
+                if not raw:
+                    continue
+                try:
+                    arr = json.loads(raw) if isinstance(raw, str) else raw
+                    if isinstance(arr, list):
+                        for item in arr:
+                            if item:
+                                target.add(str(item))
+                except Exception:
+                    pass
+        values["colors"] = sorted(color_set)
+        values["sizes"] = sorted(size_set)
 
         cur.execute(
             f"SELECT COUNT(*), COALESCE(MIN(price_value), 0), COALESCE(MAX(price_value), 0) FROM products WHERE {scope_where}",
