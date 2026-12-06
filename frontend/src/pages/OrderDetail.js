@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Package, Truck, CheckCircle, Clock, MapPin, Calendar } from 'lucide-react';
+import { Package, Truck, CheckCircle, Clock, MapPin, Calendar, Printer, Download } from 'lucide-react';
+import axios from 'axios';
 import { orderAPI } from '../services/api';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
@@ -8,6 +9,7 @@ import { Button } from '../components/ui/button';
 const OrderDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [message,setMessage]=useState("");
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -102,7 +104,65 @@ const OrderDetail = () => {
             ← Back to Orders
           </Button>
           <h1 className="text-3xl font-bold text-gray-900">Order Details</h1>
+          {message && <p role="alert">{message}</p>}
+          <button onClick={async()=>{try{const r=await axios.get(process.env.REACT_APP_BACKEND_URL+"/api/orders/"+id+"/invoice",{responseType:"blob"});const u=URL.createObjectURL(r.data);const a=document.createElement("a");a.href=u;a.download="invoice-"+id+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}catch{setMessage("Invoice could not load.");}}}>Download invoice</button>
+          {["pending","confirmed","delivered"].includes(order.order_status) && <button className="ml-3 underline" onClick={async()=>{try{const result=await orderAPI.updateTracking(id,{status:order.order_status==="delivered"?"return_requested":"cancelled"});setOrder(result.order);}catch(e){setMessage(e.response?.data?.detail || "Order update failed");}}}>{order.order_status==="delivered"?"Request return":"Cancel order"}</button>}
         </div>
+
+        
+        {/* Visual 5-Step Order Tracking Stepper + Print Invoice */}
+        {(() => {
+          const steps = [
+            { key: 'pending', label: 'Order Placed' },
+            { key: 'confirmed', label: 'Confirmed' },
+            { key: 'packed', label: 'Packed' },
+            { key: 'shipped', label: 'Shipped' },
+            { key: 'delivered', label: 'Delivered' },
+          ];
+          const orderSeq = ['pending', 'confirmed', 'packed', 'shipped', 'out_for_delivery', 'delivered'];
+          const rawIdx = orderSeq.indexOf(order.order_status);
+          const activeIdx = rawIdx >= 4 ? (order.order_status === 'delivered' ? 4 : 3) : Math.max(0, rawIdx);
+          const isCancelled = order.order_status === 'cancelled' || order.order_status === 'return_requested';
+          return (
+            <Card className="p-5 mb-6 bg-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-gray-600">Live Order Tracking</h2>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" className="flex items-center gap-1.5" onClick={() => window.print()}>
+                    <Printer className="w-4 h-4" /> Print / PDF Invoice
+                  </Button>
+                  <span className={`text-xs font-semibold px-3 py-1 rounded-full ${getStatusColor(order.order_status)}`}>
+                    {formatStatus(order.order_status)}
+                  </span>
+                </div>
+              </div>
+              {isCancelled ? (
+                <p className="text-sm text-red-600 font-medium">
+                  This order is currently marked as <strong>{formatStatus(order.order_status)}</strong>.
+                </p>
+              ) : (
+                <div className="grid grid-cols-5 gap-2">
+                  {steps.map((st, idx) => {
+                    const done = idx <= activeIdx;
+                    return (
+                      <div key={st.key} className="flex flex-col items-center text-center">
+                        <div
+                          className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-1.5"
+                          style={{ background: done ? '#9f2089' : '#e5e7eb', color: done ? '#fff' : '#6b7280' }}
+                        >
+                          {done ? '✓' : idx + 1}
+                        </div>
+                        <span className={`text-xs font-medium ${done ? 'text-[#9f2089]' : 'text-gray-400'}`}>
+                          {st.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </Card>
+          );
+        })()}
 
         <div className="grid md:grid-cols-3 gap-6">
           {/* Order Summary */}
@@ -141,6 +201,7 @@ const OrderDetail = () => {
                       />
                       <div className="flex-1">
                         <h4 className="font-medium text-gray-900">{item.name}</h4>
+                        {order.order_status==="delivered" && <form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await axios.post(process.env.REACT_APP_BACKEND_URL+"/api/reviews",{product_id:item.name,rating:Number(f.get("rating")),review:f.get("review")});setMessage("Review submitted.");}catch(e){setMessage(e.response?.data?.detail || "Review failed.");}}}><label>Rating <select name="rating">{[1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label><input className="border" name="review" required aria-label="Review" placeholder="Your review"/><button>Submit review</button></form>}
                         <p className="text-sm text-gray-600">
                           Size: {item.selected_size} | Color: {item.selected_color}
                         </p>
@@ -258,3 +319,4 @@ const OrderDetail = () => {
 };
 
 export default OrderDetail;
+

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
 from typing import Optional
-from motor.motor_asyncio import AsyncIOMotorDatabase
-from pydantic import BaseModel
+from mysql_store import Database
+from pydantic import BaseModel, Field
 from middleware.auth import get_current_user
 import uuid
 from datetime import datetime
@@ -14,14 +14,14 @@ async def get_db():
 
 class ReviewCreate(BaseModel):
     product_id: str
-    rating: int
+    rating: int = Field(ge=1,le=5)
     review: str
 
 class Review(BaseModel):
     id: str
     product_id: str
     user_name: str
-    rating: int
+    rating: int = Field(ge=1,le=5)
     review: str
     created_at: str
     verified_purchase: bool
@@ -31,7 +31,7 @@ async def get_product_reviews(
     product_name: str,
     limit: int = Query(10, ge=1, le=50),
     skip: int = Query(0, ge=0),
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    db: Database = Depends(get_db)
 ):
     # Decode URL encoded product name
     import urllib.parse
@@ -45,16 +45,12 @@ async def get_product_reviews(
     total = await db.reviews.count_documents({"product_id": decoded_product_name})
     
     # Calculate rating distribution
-    ratings_pipeline = [
-        {"$match": {"product_id": decoded_product_name}},
-        {"$group": {"_id": "$rating", "count": {"$sum": 1}}}
-    ]
-    rating_dist = await db.reviews.aggregate(ratings_pipeline).to_list(None)
-    
-    rating_distribution = {str(i): 0 for i in range(1, 6)}
-    for item in rating_dist:
-        rating_distribution[str(item["_id"])] = item["count"]
-    
+    rating_distribution = {}
+    for rating in range(1, 6):
+        rating_distribution[str(rating)] = await db.reviews.count_documents(
+            {"product_id": decoded_product_name, "rating": rating}
+        )
+
     return {
         "reviews": reviews,
         "total": total,
@@ -65,13 +61,18 @@ async def get_product_reviews(
 async def create_review(
     review_data: ReviewCreate,
     current_user: dict = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    db: Database = Depends(get_db)
 ):
     # Check if product exists
     product = await db.products.find_one({"name": review_data.product_id})
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     
+    from mysql_store import execute
+    from starlette.concurrency import run_in_threadpool
+    purchases = await run_in_threadpool(execute, "SELECT 1 FROM orders WHERE doc->>'$.user_id'=%s AND doc->>'$.order_status'='delivered' AND JSON_CONTAINS(JSON_EXTRACT(doc,'$.items[*].product_id'),JSON_QUOTE(%s)) LIMIT 1", (current_user["user_id"], product["id"]), True)
+    if not purchases:
+        raise HTTPException(403, "Reviews open after delivery")
     # Check if user already reviewed this product
     existing_review = await db.reviews.find_one({
         "product_id": review_data.product_id,
@@ -107,3 +108,6 @@ async def create_review(
     )
     
     return {"review": review, "message": "Review added successfully"}
+
+
+

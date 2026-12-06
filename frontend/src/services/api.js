@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -21,15 +21,16 @@ axios.interceptors.request.use(
   }
 );
 
-// Add response interceptor to handle errors globally
-axios.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    console.error('API Error:', error.response || error.message);
-    return Promise.reject(error);
-  }
-);
-
+axios.defaults.withCredentials=true;
+let refresh;
+axios.interceptors.response.use(r=>r,async error=>{
+  const config=error.config;
+  if(error.response?.status!==401 || !config || config._retried || config.url.includes('/auth/') || !localStorage.getItem('token'))throw error;
+  config._retried=true;
+  refresh ||= axios.post(API+'/auth/refresh').then(({data})=>{localStorage.setItem('token',data.token);return data.token;}).finally(()=>{refresh=null;});
+  config.headers.Authorization='Bearer '+await refresh;
+  return axios(config);
+});
 // Upload APIs
 export const uploadAPI = {
   uploadImage: async (file) => {
@@ -105,9 +106,9 @@ export const categoryAPI = {
 
 // Order APIs
 export const orderAPI = {
-  create: async (orderData, isGuest = false) => {
+  create: async (orderData, isGuest = false, key) => {
     const endpoint = isGuest ? `${API}/orders/guest` : `${API}/orders`;
-    const response = await axios.post(endpoint, orderData);
+    const response = await axios.post(endpoint, orderData, {headers: key ? {"Idempotency-Key":key} : {}});
     return response.data;
   },
   getAll: async () => {
@@ -213,3 +214,4 @@ export default {
   seller: sellerAPI,
   auth: authAPI
 };
+

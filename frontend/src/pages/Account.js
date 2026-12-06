@@ -1,9 +1,10 @@
-import React from 'react';
+﻿import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 const AccountPage = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateProfile } = useAuth();
+  const [message,setMessage]=React.useState("");
   const navigate = useNavigate();
 
   // Base account options
@@ -24,13 +25,13 @@ const AccountPage = () => {
       title: "Address Book",
       description: "Manage delivery addresses",
       icon: "📍",
-      action: () => console.log('Address book')
+      action: () => navigate('/addresses')
     },
     {
-      title: "Payment Methods",
-      description: "Saved payment options",
+      title: "Verify email",
+      description: "Account verification and recovery",
       icon: "💳",
-      action: () => console.log('Payment methods')
+      action: () => navigate('/recovery')
     }
   ];
 
@@ -71,6 +72,7 @@ const AccountPage = () => {
               </div>
             </div>
             
+            <form className="bg-white rounded p-4 mb-4 flex flex-wrap gap-3" onSubmit={async e=>{e.preventDefault();const data=new FormData(e.currentTarget);try{await updateProfile({name:data.get("name"),phone:data.get("phone")});setMessage("Profile saved.");}catch{setMessage("Profile update failed.");}}}><label>Name <input className="border" name="name" defaultValue={user.name} required/></label><label>Phone <input className="border" name="phone" defaultValue={user.phone} required/></label><button>Save profile</button><span role="status">{message}</span></form>
             <div className="grid grid-cols-2 gap-3">
               {accountOptions.map((option, index) => (
                 <div 
@@ -111,3 +113,4 @@ const AccountPage = () => {
 };
 
 export default AccountPage;
+

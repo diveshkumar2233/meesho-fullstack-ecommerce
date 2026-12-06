@@ -18,7 +18,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
     phone: str
-    role: Literal['customer', 'seller', 'admin'] = 'customer'
+    role: Literal['customer', 'seller'] = 'customer'
 
 class UserLogin(BaseModel):
     email: EmailStr

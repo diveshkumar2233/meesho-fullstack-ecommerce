@@ -101,3 +101,19 @@ android-sdk/ -e
 # Environment files
 *.env
 *.env.*
+!**/.env.example
+
+# Frontend production build & pytest cache
+frontend/build/
+.pytest_cache/
+
+# Strict secrets & environment protection
+.env
+**/.env
+**/.env.*
+.env.local
+**/.env.local
+!*/*.env.example
+!**/.env.example
+*.secret
+*secrets*.json

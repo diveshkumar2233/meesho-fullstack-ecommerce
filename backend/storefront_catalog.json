@@ -1,0 +1,863 @@
+[
+  {
+    "id": "demo-1",
+    "name": "Essence Mascara Lash Princess",
+    "category": "Beauty & Health",
+    "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+    "price": 79,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.56,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-1.webp"
+    ]
+  },
+  {
+    "id": "demo-2",
+    "name": "Eyeshadow Palette with Mirror",
+    "category": "Beauty & Health",
+    "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+    "price": 159,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.86,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-2.webp"
+    ]
+  },
+  {
+    "id": "demo-3",
+    "name": "Powder Canister",
+    "category": "Beauty & Health",
+    "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+    "price": 119,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.64,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-3.webp"
+    ]
+  },
+  {
+    "id": "demo-4",
+    "name": "Red Lipstick",
+    "category": "Beauty & Health",
+    "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+    "price": 109,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.36,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-4.webp"
+    ]
+  },
+  {
+    "id": "demo-5",
+    "name": "Red Nail Polish",
+    "category": "Beauty & Health",
+    "description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+    "price": 79,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.32,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-5.webp"
+    ]
+  },
+  {
+    "id": "demo-43",
+    "name": "Decoration Swing",
+    "category": "Home & Kitchen",
+    "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+    "price": 479,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.16,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-43.webp"
+    ]
+  },
+  {
+    "id": "demo-44",
+    "name": "Family Tree Photo Frame",
+    "category": "Home & Kitchen",
+    "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+    "price": 239,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.53,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-44.webp"
+    ]
+  },
+  {
+    "id": "demo-45",
+    "name": "House Showpiece Plant",
+    "category": "Home & Kitchen",
+    "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+    "price": 319,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.67,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-45.webp"
+    ]
+  },
+  {
+    "id": "demo-46",
+    "name": "Plant Pot",
+    "category": "Home & Kitchen",
+    "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+    "price": 119,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.01,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-46.webp"
+    ]
+  },
+  {
+    "id": "demo-47",
+    "name": "Table Lamp",
+    "category": "Home & Kitchen",
+    "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+    "price": 399,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.55,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-47.webp"
+    ]
+  },
+  {
+    "id": "demo-48",
+    "name": "Bamboo Spatula",
+    "category": "Home & Kitchen",
+    "description": "The Bamboo Spatula is a versatile kitchen tool made from eco-friendly bamboo. Ideal for flipping, stirring, and serving various dishes.",
+    "price": 69,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.27,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-48.webp"
+    ]
+  },
+  {
+    "id": "demo-49",
+    "name": "Black Aluminium Cup",
+    "category": "Home & Kitchen",
+    "description": "The Black Aluminium Cup is a stylish and durable cup suitable for both hot and cold beverages. Its sleek black design adds a modern touch to your drinkware collection.",
+    "price": 49,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.46,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-49.webp"
+    ]
+  },
+  {
+    "id": "demo-50",
+    "name": "Black Whisk",
+    "category": "Home & Kitchen",
+    "description": "The Black Whisk is a kitchen essential for whisking and beating ingredients. Its ergonomic handle and sleek design make it a practical and stylish tool.",
+    "price": 79,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.9,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-50.webp"
+    ]
+  },
+  {
+    "id": "demo-51",
+    "name": "Boxed Blender",
+    "category": "Home & Kitchen",
+    "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+    "price": 319,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.56,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-51.webp"
+    ]
+  },
+  {
+    "id": "demo-52",
+    "name": "Carbon Steel Wok",
+    "category": "Home & Kitchen",
+    "description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, saut\u00e9ing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+    "price": 239,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.05,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-52.webp"
+    ]
+  },
+  {
+    "id": "demo-83",
+    "name": "Blue & Black Check Shirt",
+    "category": "Men",
+    "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+    "price": 239,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.64,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-83.webp"
+    ]
+  },
+  {
+    "id": "demo-84",
+    "name": "Gigabyte Aorus Men Tshirt",
+    "category": "Men",
+    "description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+    "price": 199,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.18,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-84.webp"
+    ]
+  },
+  {
+    "id": "demo-85",
+    "name": "Man Plaid Shirt",
+    "category": "Men",
+    "description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+    "price": 279,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.46,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-85.webp"
+    ]
+  },
+  {
+    "id": "demo-86",
+    "name": "Man Short Sleeve Shirt",
+    "category": "Men",
+    "description": "The Man Short Sleeve Shirt is a breezy and stylish option for warm days. With a comfortable fit and short sleeves, it's perfect for a laid-back yet polished look.",
+    "price": 159,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 2.9,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-86.webp"
+    ]
+  },
+  {
+    "id": "demo-87",
+    "name": "Men Check Shirt",
+    "category": "Men",
+    "description": "The Men Check Shirt is a classic and versatile shirt featuring a stylish check pattern. Suitable for various occasions, it adds a smart and polished touch to your wardrobe.",
+    "price": 229,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 2.72,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-87.webp"
+    ]
+  },
+  {
+    "id": "demo-99",
+    "name": "Amazon Echo Plus",
+    "category": "Electronics",
+    "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+    "price": 799,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.99,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-99.webp"
+    ]
+  },
+  {
+    "id": "demo-100",
+    "name": "Apple Airpods",
+    "category": "Electronics",
+    "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+    "price": 1039,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.15,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-100.webp"
+    ]
+  },
+  {
+    "id": "demo-101",
+    "name": "Apple AirPods Max Silver",
+    "category": "Electronics",
+    "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+    "price": 4399,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.47,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-101.webp"
+    ]
+  },
+  {
+    "id": "demo-102",
+    "name": "Apple Airpower Wireless Charger",
+    "category": "Electronics",
+    "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+    "price": 639,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.68,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-102.webp"
+    ]
+  },
+  {
+    "id": "demo-103",
+    "name": "Apple HomePod Mini Cosmic Grey",
+    "category": "Electronics",
+    "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+    "price": 799,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.62,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-103.webp"
+    ]
+  },
+  {
+    "id": "demo-118",
+    "name": "Attitude Super Leaves Hand Soap",
+    "category": "Beauty & Health",
+    "description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+    "price": 79,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.19,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-118.webp"
+    ]
+  },
+  {
+    "id": "demo-119",
+    "name": "Olay Ultra Moisture Shea Butter Body Wash",
+    "category": "Beauty & Health",
+    "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+    "price": 109,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.51,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-119.webp"
+    ]
+  },
+  {
+    "id": "demo-120",
+    "name": "Vaseline Men Body and Face Lotion",
+    "category": "Beauty & Health",
+    "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
+    "price": 79,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.16,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-120.webp"
+    ]
+  },
+  {
+    "id": "demo-162",
+    "name": "Blue Frock",
+    "category": "Kids",
+    "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+    "price": 239,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.17,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-162.webp"
+    ]
+  },
+  {
+    "id": "demo-163",
+    "name": "Girl Summer Dress",
+    "category": "Kids",
+    "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+    "price": 159,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.77,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-163.webp"
+    ]
+  },
+  {
+    "id": "demo-164",
+    "name": "Gray Dress",
+    "category": "Kids",
+    "description": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual.",
+    "price": 279,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 2.72,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-164.webp"
+    ]
+  },
+  {
+    "id": "demo-165",
+    "name": "Short Frock",
+    "category": "Kids",
+    "description": "The Short Frock is a playful and trendy dress with a shorter length. Ideal for casual outings or special occasions, it combines style and comfort for a fashionable look.",
+    "price": 199,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.23,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-165.webp"
+    ]
+  },
+  {
+    "id": "demo-166",
+    "name": "Tartan Dress",
+    "category": "Kids",
+    "description": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm.",
+    "price": 319,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.05,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-166.webp"
+    ]
+  },
+  {
+    "id": "demo-172",
+    "name": "Blue Women's Handbag",
+    "category": "Bags & Footwear",
+    "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+    "price": 399,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.92,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-172.webp"
+    ]
+  },
+  {
+    "id": "demo-173",
+    "name": "Heshe Women's Leather Bag",
+    "category": "Bags & Footwear",
+    "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+    "price": 1039,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.92,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-173.webp"
+    ]
+  },
+  {
+    "id": "demo-174",
+    "name": "Prada Women Bag",
+    "category": "Bags & Footwear",
+    "description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+    "price": 4799,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.71,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-174.webp"
+    ]
+  },
+  {
+    "id": "demo-175",
+    "name": "White Faux Leather Backpack",
+    "category": "Bags & Footwear",
+    "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+    "price": 319,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.36,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-175.webp"
+    ]
+  },
+  {
+    "id": "demo-176",
+    "name": "Women Handbag Black",
+    "category": "Bags & Footwear",
+    "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+    "price": 479,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.89,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-176.webp"
+    ]
+  },
+  {
+    "id": "demo-177",
+    "name": "Black Women's Gown",
+    "category": "Women Western",
+    "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+    "price": 1039,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.64,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-177.webp"
+    ]
+  },
+  {
+    "id": "demo-178",
+    "name": "Corset Leather With Skirt",
+    "category": "Women Western",
+    "description": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event.",
+    "price": 719,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 3.05,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-178.webp"
+    ]
+  },
+  {
+    "id": "demo-179",
+    "name": "Corset With Black Skirt",
+    "category": "Women Western",
+    "description": "The Corset With Black Skirt is a chic and versatile outfit that pairs a fashionable corset with a classic black skirt. It offers a trendy and coordinated look for various occasions.",
+    "price": 639,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.52,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-179.webp"
+    ]
+  },
+  {
+    "id": "demo-180",
+    "name": "Dress Pea",
+    "category": "Women Western",
+    "description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+    "price": 399,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.88,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-180.webp"
+    ]
+  },
+  {
+    "id": "demo-181",
+    "name": "Marni Red & Black Suit",
+    "category": "Women Western",
+    "description": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look.",
+    "price": 1439,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rating": 4.48,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-181.webp"
+    ]
+  },
+  {
+    "id": "demo-185",
+    "name": "Black & Brown Slipper",
+    "category": "Bags & Footwear",
+    "description": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation.",
+    "price": 159,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 2.53,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-185.webp"
+    ]
+  },
+  {
+    "id": "demo-186",
+    "name": "Calvin Klein Heel Shoes",
+    "category": "Bags & Footwear",
+    "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+    "price": 639,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 4.92,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-186.webp"
+    ]
+  },
+  {
+    "id": "demo-187",
+    "name": "Golden Shoes Woman",
+    "category": "Bags & Footwear",
+    "description": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit.",
+    "price": 399,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.26,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-187.webp"
+    ]
+  },
+  {
+    "id": "demo-188",
+    "name": "Pampi Shoes",
+    "category": "Bags & Footwear",
+    "description": "Pampi Shoes offer a blend of comfort and style for everyday use. With a versatile design, they are suitable for various casual occasions, providing a trendy and relaxed look.",
+    "price": 239,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.05,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-188.webp"
+    ]
+  },
+  {
+    "id": "demo-189",
+    "name": "Red Shoes",
+    "category": "Bags & Footwear",
+    "description": "The Red Shoes make a bold statement with their vibrant red color. Whether for a party or a casual outing, these shoes add a pop of color and style to your wardrobe.",
+    "price": 279,
+    "sizes": [
+      "Free Size"
+    ],
+    "rating": 3.25,
+    "reviews": 3,
+    "images": [
+      "/catalog/demo-189.webp"
+    ]
+  },
+  {
+    "name": "Women Floral Print Kurti",
+    "legacy": true,
+    "id": "original-0",
+    "images": [
+      "/catalog/original-0.jpg"
+    ]
+  },
+  {
+    "name": "Men Casual Cotton Shirt",
+    "legacy": true,
+    "id": "original-1",
+    "images": [
+      "/catalog/original-1.jpg"
+    ]
+  },
+  {
+    "name": "Elegant Saree Collection",
+    "legacy": true,
+    "id": "original-2",
+    "images": [
+      "/catalog/original-2.jpg"
+    ]
+  },
+  {
+    "name": "Makeup Cosmetics Kit",
+    "legacy": true,
+    "id": "original-3",
+    "images": [
+      "/catalog/original-3.jpg"
+    ]
+  },
+  {
+    "name": "Women Western Dress",
+    "legacy": true,
+    "id": "original-4",
+    "images": [
+      "/catalog/original-4.jpg"
+    ]
+  },
+  {
+    "name": "Men Formal Shirt",
+    "legacy": true,
+    "id": "original-5",
+    "images": [
+      "/catalog/original-5.jpg"
+    ]
+  },
+  {
+    "name": "Kitchen Cookware Set",
+    "legacy": true,
+    "id": "original-6",
+    "images": [
+      "/catalog/original-6.jpg"
+    ]
+  },
+  {
+    "name": "Wireless Earbuds",
+    "legacy": true,
+    "id": "original-7",
+    "images": [
+      "/catalog/original-7.jpg"
+    ]
+  },
+  {
+    "name": "Designer Kurti Set",
+    "legacy": true,
+    "id": "original-8",
+    "images": [
+      "/catalog/original-8.jpg"
+    ]
+  },
+  {
+    "name": "Men Casual T-Shirt",
+    "legacy": true,
+    "id": "original-9",
+    "images": [
+      "/catalog/original-9.jpg"
+    ]
+  },
+  {
+    "name": "Skincare Combo Pack",
+    "legacy": true,
+    "id": "original-10",
+    "images": [
+      "/catalog/original-10.jpg"
+    ]
+  },
+  {
+    "name": "Women Palazzo Set",
+    "legacy": true,
+    "id": "original-11",
+    "images": [
+      "/catalog/original-11.jpg"
+    ]
+  }
+]

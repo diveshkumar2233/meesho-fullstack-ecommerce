@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, Depends
-from motor.motor_asyncio import AsyncIOMotorDatabase
+﻿from fastapi import APIRouter, HTTPException, Depends
+from mysql_store import Database
 from middleware.auth import get_current_user
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -42,3 +42,17 @@ async def admin_delete_product(
     
     await db.products.delete_one({"id": product_id})
     return {"success": True, "message": "Product deleted by admin"}
+
+@router.get("/orders")
+async def orders(db=Depends(get_db), admin=Depends(verify_admin)):
+    return {"orders":await db.orders.find({}).sort("created_at",-1).to_list(None)}
+
+@router.get("/overview")
+async def overview(db=Depends(get_db), admin=Depends(verify_admin)):
+    return {name:await getattr(db,name).count_documents({}) for name in ("users","orders","products","sellers")}
+
+@router.post("/products/{product_id}/approve")
+async def approve(product_id:str,db=Depends(get_db), admin=Depends(verify_admin)):
+    result=await db.products.update_one({"id":product_id},{"$set":{"approval_status":"approved"}})
+    if not result.matched_count:raise HTTPException(404,"Product not found")
+    return {"approval_status":"approved"}

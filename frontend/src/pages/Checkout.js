@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+﻿import React, { useState, useEffect } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { orderAPI, paymentAPI, couponAPI } from '../services/api';
@@ -8,14 +8,20 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Card } from '../components/ui/card';
 import { toast } from '../hooks/use-toast';
+import axios from 'axios';
+import { payInSandbox } from '../services/razorpay';
 import { Smartphone, Banknote, CreditCard, Building2, Tag, X } from 'lucide-react';
 import PaymentSuccessModal from '../components/PaymentSuccessModal';
 import { getUserId, trackEvent } from '../utils/userTracking';
 
 const Checkout = () => {
   const navigate = useNavigate();
-  const { cart, getCartTotal, clearCart } = useCart();
+  const { cart, getCartTotal, clearCart, basketLoading } = useCart();
   const { user } = useAuth();
+  const [addresses,setAddresses]=useState([]);
+  useEffect(()=>{if(user)axios.get(process.env.REACT_APP_BACKEND_URL+'/api/addresses').then(r=>setAddresses(r.data)).catch(()=>toast({title:'Saved addresses unavailable',description:'Enter your delivery address below.'}));},[user]);
+  const [online,setOnline]=useState(false);
+  useEffect(()=>{paymentAPI.getMethods().then(r=>setOnline(r.methods.some(m=>m.id==='card'))).catch(()=>setOnline(false));},[]);
   const [loading, setLoading] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [orderDetails, setOrderDetails] = useState(null);
@@ -95,9 +101,10 @@ const Checkout = () => {
     setCouponCode('');
   };
 
-  if (cart.length === 0) {
-    navigate('/cart');
-    return null;
+  if (basketLoading) return <p role="status">Loading basket…</p>;
+  if (cart.length === 0 && !showSuccessModal) {
+    return <Navigate to="/cart" replace />;
+
   }
 
   const handleSubmit = async (e) => {
@@ -113,9 +120,9 @@ const Checkout = () => {
           name: item.name,
           price: item.price,
           quantity: item.quantity,
-          selected_size: item.selectedSize,
-          selected_color: item.selectedColor,
-          image: item.image
+          selected_size: item.selectedSize || "",
+          selected_color: item.selectedColor || "",
+          image: item.images?.[0] || item.image
         })),
         shipping_address: {
           name: formData.name,
@@ -130,209 +137,25 @@ const Checkout = () => {
         total_amount: getCartTotal()
       };
 
-      if (formData.paymentMethod === 'upi') {
-        orderData.payment_details = {
-          payment_type: 'upi'
-        };
+      orderData.coupon_code = appliedCoupon?.code || null;
+      orderData.total_amount = appliedCoupon ? appliedCoupon.finalAmount : getCartTotal();
+      const draft = JSON.stringify(orderData);
+      let attempt = JSON.parse(sessionStorage.getItem('checkoutAttempt') || 'null');
+      if (attempt?.draft !== draft) {
+        attempt = { draft, key: crypto.randomUUID() };
+        sessionStorage.setItem('checkoutAttempt', JSON.stringify(attempt));
       }
-
-      // Check if user is authenticated or place as guest
-      const isGuest = !user;
-      const result = await orderAPI.create(orderData, isGuest);
-
-      // Track order creation
-      trackEvent('order_created', {
-        orderId: result.order?.id,
-        userId: isGuest ? result.guest_user_id : userId,
-        amount: getCartTotal(),
-        paymentMethod: formData.paymentMethod,
-        itemCount: cart.length
-      });
-      
-      if (formData.paymentMethod === 'upi') {
-        // Initiate UPI payment
-        const amount = appliedCoupon ? appliedCoupon.finalAmount : getCartTotal();
-        
-        // Use a test UPI ID for demo purposes
-        const upiId = 'test@upi'; // In production, this would come from user input
-        
-        const paymentResponse = await paymentAPI.initiateUPI({
-          upi_id: upiId,
-          amount: amount,
-          order_id: result.order.id
-        });
-
-        // Track UPI payment initiated
-        trackEvent('upi_payment_initiated', {
-          orderId: result.order.id,
-          userId: isGuest ? result.guest_user_id : userId,
-          amount: amount,
-          transactionId: paymentResponse.transaction_id
-        });
-
-        // Prepare order details for payment page
-        const orderDetails = {
-          orderId: result.order.id,
-          amount: amount,
-          productName: cart.length === 1 ? cart[0].name : null,
-          itemCount: cart.length,
-          transactionId: paymentResponse.transaction_id
-        };
-
-        // Open custom payment page in new window
-        const paymentWindow = window.open(
-          `/payment`, 
-          '_blank', 
-          'width=500,height=700,scrollbars=yes,resizable=yes'
-        );
-        
-        // Send order details to payment window
-        const sendOrderDetails = () => {
-          if (paymentWindow && !paymentWindow.closed) {
-            try {
-              paymentWindow.postMessage({
-                type: 'ORDER_DETAILS',
-                orderDetails: orderDetails,
-                qrCodeUrl: paymentResponse.qr_code
-              }, '*');
-            } catch (error) {
-              console.error('Error sending order details:', error);
-            }
-          }
-        };
-        
-        // Send details when window is loaded
-        paymentWindow.onload = sendOrderDetails;
-        
-        // Also send details after a short delay to ensure the page is ready
-        setTimeout(sendOrderDetails, 1000);
-
-        toast({
-          title: 'Redirecting to Payment',
-          description: 'Please complete the payment in the new window'
-        });
-
-        // Listen for messages from payment window
-        const handleMessage = async (event) => {
-          if (event.data && event.data.type) {
-            switch (event.data.type) {
-              case 'PAYMENT_SUCCESS':
-                // Verify payment status with backend
-                try {
-                  const verificationResponse = await paymentAPI.verifyPayment({
-                    transaction_id: paymentResponse.transaction_id,
-                    order_id: result.order.id,
-                    status: 'completed'
-                  });
-                  
-                  trackEvent('upi_payment_verified', {
-                    orderId: result.order.id,
-                    userId: isGuest ? result.guest_user_id : userId,
-                    amount: amount,
-                    status: verificationResponse.payment_status
-                  });
-
-                  if (verificationResponse.success) {
-                    // Show success modal
-                    setOrderDetails({
-                      orderId: result.order.id,
-                      amount: amount,
-                      paymentMethod: 'UPI'
-                    });
-                    setShowSuccessModal(true);
-                    // Don't clear cart here, let the modal handle navigation
-                  } else {
-                    toast({
-                      title: 'Payment Failed',
-                      description: 'Payment verification failed. Please try again.',
-                      variant: 'destructive'
-                    });
-                  }
-                } catch (error) {
-                  console.error('Payment verification error:', error);
-                  toast({
-                    title: 'Verification Error',
-                    description: 'Failed to verify payment status.',
-                    variant: 'destructive'
-                  });
-                }
-                break;
-                
-              case 'PAYMENT_FAILED':
-                // Verify payment status with backend (should be failed)
-                try {
-                  const verificationResponse = await paymentAPI.verifyPayment({
-                    transaction_id: paymentResponse.transaction_id,
-                    order_id: result.order.id,
-                    status: 'failed'
-                  });
-                  
-                  trackEvent('upi_payment_failed', {
-                    orderId: result.order.id,
-                    userId: isGuest ? result.guest_user_id : userId,
-                    amount: amount,
-                    status: verificationResponse.payment_status
-                  });
-
-                  toast({
-                    title: 'Payment Failed',
-                    description: 'Payment was not completed. Please try again or choose another payment method.',
-                    variant: 'destructive'
-                  });
-                } catch (error) {
-                  console.error('Payment verification error:', error);
-                  toast({
-                    title: 'Verification Error',
-                    description: 'Failed to verify payment status.',
-                    variant: 'destructive'
-                  });
-                }
-                break;
-                
-              case 'PAYMENT_CANCELLED':
-                toast({
-                  title: 'Payment Cancelled',
-                  description: 'You have cancelled the payment.',
-                  variant: 'destructive'
-                });
-                break;
-            }
-            
-            // Remove event listener
-            window.removeEventListener('message', handleMessage);
-          }
-        };
-        
-        // Add event listener for messages from payment window
-        window.addEventListener('message', handleMessage);
-
-        // Cleanup function to remove event listener
-        const cleanup = () => {
-          window.removeEventListener('message', handleMessage);
-        };
-
-        // Close payment window and cleanup if needed after timeout
-        setTimeout(() => {
-          if (paymentWindow && !paymentWindow.closed) {
-            paymentWindow.close();
-          }
-          cleanup();
-        }, 600000); // 10 minutes timeout
-      } else {
-        // Show success modal for COD
-        setOrderDetails({
-          orderId: result.order.id,
-          amount: getCartTotal(),
-          paymentMethod: 'COD'
-        });
-        setShowSuccessModal(true);
-        clearCart();
-      }
+      const result = await orderAPI.create(orderData, !user, attempt.key);
+      if(formData.paymentMethod !== 'cod') await payInSandbox(result.order);
+      sessionStorage.removeItem('checkoutAttempt');
+      setOrderDetails({ orderId: result.order.id, amount: result.order.total_amount, paymentMethod: formData.paymentMethod==='cod'?'COD':'Razorpay Test' });
+      setShowSuccessModal(true);
+      clearCart();
     } catch (error) {
       console.error('Error placing order:', error);
       toast({
         title: 'Order Failed',
-        description: error.response?.data?.detail || 'Something went wrong',
+        description: error.response?.data?.detail || error.message || 'Something went wrong',
         variant: 'destructive'
       });
     } finally {
@@ -341,7 +164,7 @@ const Checkout = () => {
   };
 
   const paymentMethods = [
-    { id: 'upi', name: 'UPI Payment', icon: Smartphone, description: 'Pay using UPI (GPay, PhonePe, etc.)' },
+    ...(online && user ? [{id:'card',name:'UPI or card · Razorpay Test',icon:CreditCard,description:'Sandbox checkout'}] : []),
     { id: 'cod', name: 'Cash on Delivery', icon: Banknote, description: 'Pay when you receive' }
   ];
 
@@ -354,37 +177,31 @@ const Checkout = () => {
           <div className="md:col-span-2">
             <Card className="p-6">
               <h2 className="text-xl font-bold mb-4">Delivery Information</h2>
+              {user && <div className="mb-3"><label>Saved address <select defaultValue="" onChange={e=>{const a=addresses.find(v=>v.id===e.target.value);if(a)setFormData({...formData,name:a.name,email:a.email,phone:a.phone,address:[a.address_line1,a.address_line2].filter(Boolean).join(", "),city:a.city,state:a.state,pincode:a.pincode});}}><option value="">Enter manually</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.name} · {a.address_line1}</option>)}</select></label> <a href="/addresses">Manage addresses</a></div>}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <Label>Full Name</Label>
-                    <Input required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} />
+                    <Label htmlFor="ship-name">Full Name</Label><Input id="ship-name" required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} />
                   </div>
                   <div>
-                    <Label>Phone Number</Label>
-                    <Input required value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} />
+                    <Label htmlFor="ship-phone">Phone Number</Label><Input id="ship-phone" required value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} />
                   </div>
                 </div>
                 <div>
-                  <Label>Email</Label>
-                  <Input type="email" required value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                  <Label htmlFor="ship-email">Email</Label><Input id="ship-email" type="email" required value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
                 </div>
                 <div>
-                  <Label>Address</Label>
-                  <Input required value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} />
+                  <Label htmlFor="ship-address">Address</Label><Input id="ship-address" required value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} />
                 </div>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div>
-                    <Label>City</Label>
-                    <Input required value={formData.city} onChange={(e) => setFormData({...formData, city: e.target.value})} />
+                    <Label htmlFor="ship-city">City</Label><Input id="ship-city" required value={formData.city} onChange={(e) => setFormData({...formData, city: e.target.value})} />
                   </div>
                   <div>
-                    <Label>State</Label>
-                    <Input required value={formData.state} onChange={(e) => setFormData({...formData, state: e.target.value})} />
+                    <Label htmlFor="ship-state">State</Label><Input id="ship-state" required value={formData.state} onChange={(e) => setFormData({...formData, state: e.target.value})} />
                   </div>
                   <div>
-                    <Label>Pincode</Label>
-                    <Input required value={formData.pincode} onChange={(e) => setFormData({...formData, pincode: e.target.value})} />
+                    <Label htmlFor="ship-pincode">Pincode</Label><Input id="ship-pincode" required value={formData.pincode} onChange={(e) => setFormData({...formData, pincode: e.target.value})} />
                   </div>
                 </div>
                 
@@ -511,3 +328,9 @@ const Checkout = () => {
 };
 
 export default Checkout;
+
+
+
+
+
+

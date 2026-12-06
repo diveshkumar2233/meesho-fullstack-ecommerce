@@ -1,976 +1,489 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Heart, Star, Filter, ChevronDown } from 'lucide-react';
-import { productAPI } from '../services/api';
-import { useCart } from '../context/CartContext';
-import { getUserId, trackEvent } from '../utils/userTracking';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Banknote,
+  Tag,
+  ShieldCheck,
+  Sparkles,
+  Flame,
+  Clock,
+  ArrowRight,
+} from 'lucide-react';
+import Catalog from '../components/Catalog';
+import ProductCard from '../components/ProductCard';
+import BrandsSection from '../components/BrandsSection';
+import RecentlyViewed from '../components/RecentlyViewed';
+import './Storefront.css';
 
-const Home = () => {
-  const navigate = useNavigate();
-  const { addToWishlist, isInWishlist, removeFromWishlist } = useCart();
-  const [products, setProducts] = useState([]);
-  const [mobilePhones, setMobilePhones] = useState([]);
-  const [budgetPhones, setBudgetPhones] = useState([]);
-  const [premiumPhones, setPremiumPhones] = useState([]);
-  const [trendingProducts, setTrendingProducts] = useState([]);
-  const [bestDeals, setBestDeals] = useState([]);
-  const [fashionProducts, setFashionProducts] = useState([]);
-  const [homeProducts, setHomeProducts] = useState([]);
-  const [electronics, setElectronics] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  
-  // Filter states
-  const [showFilters, setShowFilters] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [selectedGender, setSelectedGender] = useState('');
-  const [sortBy, setSortBy] = useState('');
-  const [priceRange, setPriceRange] = useState([0, 100000]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
+const API = process.env.REACT_APP_BACKEND_URL + '/api/catalog';
 
-  // Category data with real category images - EXACT Meesho order
-  const categoryData = [
-    {
-      name: 'Categories',
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=200&h=200&fit=crop',
-      icon: true, // This will be rendered with a special pink gradient
-    },
-    {
-      name: 'Kurti & Dresses',
-      image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200&h=200&fit=crop',
-    },
-    {
-      name: 'Kids & Toys',
-      image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=200&h=200&fit=crop',
-    },
-    {
-      name: 'Westernwear',
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&h=200&fit=crop',
-    },
-    {
-      name: 'Home',
-      image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&h=200&fit=crop',
+const CATEGORIES = [
+  ['Sarees', 'Sarees'],
+  ['Kurtis and suits', 'Kurtis & Suits'],
+  ['Women Western', 'Western Wear'],
+  ['Men', 'Men'],
+  ['Kids', 'Kids'],
+  ['Jewellery', 'Jewellery'],
+  ['Shoes and footwear', 'Footwear'],
+  ['Bags and accessories', 'Bags'],
+  ['Beauty and personal care', 'Beauty'],
+  ['Home and kitchen', 'Home & Kitchen'],
+  ['Electronics', 'Electronics'],
+  ['Grocery and daily essentials', 'Essentials'],
+  ['Books and stationery', 'Books & Study'],
+];
+
+const HERO_SLIDES = [
+  {
+    id: 'ethnic',
+    badge: 'Ethnic Festive Sale',
+    title: 'Timeless Sarees & Festive Kurtis',
+    subtitle: 'Handpicked silk sarees, anarkalis & ethnic sets starting at ₹299.',
+    cta: 'Shop Ethnic Wear',
+    to: '/category/Sarees',
+    theme: 'ms-hero--ethnic',
+    categories: ['Sarees', 'Kurtis and suits', 'Jewellery'],
+  },
+  {
+    id: 'western-men',
+    badge: "Everyday Western & Men's Wear",
+    title: 'Fresh Styles for Every Day',
+    subtitle: 'Upgrade your wardrobe with dresses, denim, shirts & casuals.',
+    cta: 'Explore Fashion',
+    to: '/category/Women%20Western',
+    theme: 'ms-hero--fashion',
+    categories: ['Women Western', 'Men', 'Shoes and footwear'],
+  },
+  {
+    id: 'tech-home',
+    badge: 'Electronics & Home Deals',
+    title: 'Smart Gadgets & Kitchen Upgrades',
+    subtitle: 'Top-rated audio, smartwatches, cookware & daily essentials.',
+    cta: 'Shop Deals Now',
+    to: '/category/Electronics',
+    theme: 'ms-hero--tech',
+    categories: ['Electronics', 'Home and kitchen', 'Bags and accessories'],
+  },
+  {
+    id: 'brands-budget',
+    badge: 'Brand & Budget Deals',
+    title: '16 Demo Brands · Deals Under ₹499',
+    subtitle: 'Explore curated storefront brands, watches, jewellery & everyday steals.',
+    cta: 'Explore All Brands',
+    to: '/brands',
+    theme: 'ms-hero--brands',
+    categories: ['Jewellery', 'Watches', 'Beauty and personal care'],
+  },
+];
+
+const BUDGET_CARDS = [
+  { label: 'Under ₹199', sub: 'Everyday Steals', to: '/search?max_price=199', accent: 'ms-budget--1' },
+  { label: 'Under ₹299', sub: 'Best Value Picks', to: '/search?max_price=299', accent: 'ms-budget--2' },
+  { label: 'Under ₹499', sub: 'Style Upgrades', to: '/search?max_price=499', accent: 'ms-budget--3' },
+  { label: '50%+ Off', sub: 'Mega Savings', to: '/search?discount=50', accent: 'ms-budget--4' },
+];
+
+const MARQUEE_ITEMS = [
+  'Festive Ethnic Deals: Up to 60% Off',
+  'Free Delivery on 90%+ Catalog Picks',
+  '7-Day Easy Demo Returns',
+  'Cash on Delivery Available',
+  '280+ Unique Real-Photo Products',
+  'New Arrivals Added Across 13 Categories',
+];
+
+function useDealCountdown() {
+  const [secs, setSecs] = useState(4 * 3600 + 27 * 60 + 42);
+  useEffect(() => {
+    const id = setInterval(() => setSecs((s) => (s > 0 ? s - 1 : 4 * 3600 + 27 * 60 + 42)), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+  const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+  const s = String(secs % 60).padStart(2, '0');
+  return `${h}h : ${m}m : ${s}s`;
+}
+
+function Reveal({ children, className = '' }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
     }
-  ];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`ms-reveal ${visible ? 'is-visible' : ''} ${className}`}>
+      {children}
+    </div>
+  );
+}
 
-  // Gender options
-  const genderOptions = ['Men', 'Women', 'Kids', 'Unisex'];
-
-  // Sort options
-  const sortOptions = [
-    { value: 'price_low', label: 'Price: Low to High' },
-    { value: 'price_high', label: 'Price: High to Low' },
-    { value: 'rating', label: 'Top Rated' },
-    { value: 'discount', label: 'Best Discount' },
-    { value: 'newest', label: 'Newest First' }
-  ];
+export default function Home() {
+  const [tiles, setTiles] = useState({});
+  const [trending, setTrending] = useState([]);
+  const [trendingLoading, setTrendingLoading] = useState(true);
+  const [topRated, setTopRated] = useState([]);
+  const [essentials, setEssentials] = useState([]);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef(0);
+  const trendingRef = useRef(null);
+  const countdown = useDealCountdown();
 
   useEffect(() => {
-    // Initialize user tracking
-    const userId = getUserId();
-    trackEvent('home_page_viewed', { userId });
-    
-    fetchProducts();
+    let active = true;
+    Promise.all(
+      CATEGORIES.map(([key]) =>
+        fetch(`${API}?limit=1&category=${encodeURIComponent(key)}`)
+          .then((r) => (r.ok ? r.json() : { products: [] }))
+          .then((d) => [key, d.products?.[0]?.images?.[0] || ''])
+          .catch(() => [key, ''])
+      )
+    ).then((pairs) => active && setTiles(Object.fromEntries(pairs)));
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // Apply filters whenever filter criteria change
   useEffect(() => {
-    applyFilters();
-  }, [products, selectedCategory, selectedGender, sortBy, priceRange]);
+    let active = true;
+    setTrendingLoading(true);
+    fetch(`${API}?sort=popular&limit=12`)
+      .then((r) => (r.ok ? r.json() : { products: [] }))
+      .then((d) => {
+        if (active) {
+          setTrending(d.products || []);
+          setTrendingLoading(false);
+        }
+      })
+      .catch(() => active && setTrendingLoading(false));
+    fetch(`${API}?sort=rating&limit=10`)
+      .then((r) => (r.ok ? r.json() : { products: [] }))
+      .then((d) => active && setTopRated(d.products || []))
+      .catch(() => {});
+    fetch(`${API}?category=${encodeURIComponent('Grocery and daily essentials')}&limit=8`)
+      .then((r) => (r.ok ? r.json() : { products: [] }))
+      .then((d) => active && setEssentials(d.products || []))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const fetchProducts = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      
-      // Try to fetch products
-      const response = await productAPI.getAll();
-      
-      let productsArray = [];
-      if (Array.isArray(response)) {
-        productsArray = response;
-      } else if (response.products && Array.isArray(response.products)) {
-        productsArray = response.products;
-      } else if (response.data && Array.isArray(response.data)) {
-        productsArray = response.data;
-      }
-      
-      const transformedProducts = productsArray.map(product => ({
-        ...product,
-        id: product.id || product._id,
-        original_price: product.original_price || product.price,
-        free_delivery: product.free_delivery !== false,
-      }));
-      
-      setProducts(transformedProducts);
-      setFilteredProducts(transformedProducts);
-      
-      // Filter products into different categories
-      // Mobile phones
-      const phones = transformedProducts.filter(p => 
-        p.category && (p.category.includes('Mobile') || p.category.includes('Tablets') ||
-        p.name.includes('iPhone') || p.name.includes('Samsung') || 
-        p.name.includes('Redmi') || p.name.includes('Realme') ||
-        p.name.includes('OnePlus') || p.name.includes('Poco') ||
-        p.name.includes('Vivo') || p.name.includes('OPPO') || p.name.includes('Oppo') ||
-        p.name.includes('Apple') || p.name.includes('Apple'))
-      );
-      setMobilePhones(phones);
-      
-      // Budget phones (< ₹20,000)
-      setBudgetPhones(phones.filter(p => p.price < 20000).slice(0, 10));
-      
-      // Premium phones (> ₹40,000)
-      setPremiumPhones(phones.filter(p => p.price > 40000).slice(0, 10));
-      
-      // Trending (high rating)
-      setTrendingProducts(transformedProducts.filter(p => p.rating >= 4.5).slice(0, 10));
-      
-      // Best deals (high discount)
-      setBestDeals(transformedProducts.filter(p => p.discount >= 50).slice(0, 10));
-      
-      // Fashion products
-      setFashionProducts(transformedProducts.filter(p => 
-        p.category && (p.category.includes('Women') || p.category.includes('Men') || 
-        p.category.includes('Kurti') || p.category.includes('Dress') ||
-        p.category.includes('Westernwear') || p.category.includes('Fashion'))
-      ).slice(0, 10));
-      
-      // Home products
-      setHomeProducts(transformedProducts.filter(p => 
-        p.category && (p.category.includes('Home') || p.category.includes('Kitchen') || 
-        p.category.includes('Decor'))
-      ).slice(0, 10));
-      
-      // Electronics (excluding mobile phones)
-      setElectronics(transformedProducts.filter(p => 
-        p.category && p.category.includes('Electronics') && !(
-          p.name.includes('iPhone') || p.name.includes('Samsung') || 
-          p.name.includes('Redmi') || p.name.includes('Realme') ||
-          p.name.includes('OnePlus') || p.name.includes('Poco') ||
-          p.name.includes('Vivo') || p.name.includes('OPPO') || p.name.includes('Oppo') ||
-          p.name.includes('Apple') || p.name.includes('Apple'))
-      ).slice(0, 10));
-      
-    } catch (error) {
-      console.error('Error fetching products:', error);
-      
-      // More detailed error handling
-      let errorMessage = 'Failed to load products. ';
-      
-      if (error.code === 'NETWORK_ERROR' || error.message.includes('fetch')) {
-        errorMessage += 'Network error - please check your connection and make sure the backend server is running.';
-      } else if (error.response) {
-        errorMessage += `Server responded with status ${error.response.status}.`;
-      } else {
-        errorMessage += error.message;
-      }
-      
-      setError(errorMessage);
-      setProducts([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => {
+      setSlide((s) => (s + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [paused]);
 
-  const applyFilters = () => {
-    let filtered = [...products];
-    
-    // Apply category filter
-    if (selectedCategory) {
-      filtered = filtered.filter(product => 
-        product.category && product.category.toLowerCase().includes(selectedCategory.toLowerCase())
-      );
-    }
-    
-    // Apply gender filter
-    if (selectedGender) {
-      filtered = filtered.filter(product => 
-        (product.category && product.category.toLowerCase().includes(selectedGender.toLowerCase())) ||
-        (product.name && product.name.toLowerCase().includes(selectedGender.toLowerCase()))
-      );
-    }
-    
-    // Apply price range filter
-    filtered = filtered.filter(product => 
-      product.price >= priceRange[0] && product.price <= priceRange[1]
-    );
-    
-    // Apply sorting
-    switch (sortBy) {
-      case 'price_low':
-        filtered.sort((a, b) => a.price - b.price);
-        break;
-      case 'price_high':
-        filtered.sort((a, b) => b.price - a.price);
-        break;
-      case 'rating':
-        filtered.sort((a, b) => b.rating - a.rating);
-        break;
-      case 'discount':
-        filtered.sort((a, b) => b.discount - a.discount);
-        break;
-      case 'newest':
-        // Assuming products have a createdAt field, otherwise sort by ID
-        filtered.sort((a, b) => (b.id || '').localeCompare(a.id || ''));
-        break;
-      default:
-        // Default sorting (by ID or name)
-        break;
-    }
-    
-    setFilteredProducts(filtered);
-  };
+  const activeSlide = HERO_SLIDES[slide];
+  const slidePics = activeSlide.categories.map((c) => tiles[c]).filter(Boolean);
 
-  const resetFilters = () => {
-    setSelectedCategory('');
-    setSelectedGender('');
-    setSortBy('');
-    setPriceRange([0, 100000]);
-  };
-
-  const handleWishlistClick = (e, product) => {
-    e.stopPropagation();
-    if (isInWishlist(product.id)) {
-      removeFromWishlist(product.id);
-    } else {
-      addToWishlist(product);
-    }
-  };
-
-  const handleDeliveryLocationClick = () => {
-    navigate('/account');
-  };
-
-  const ProductCard = ({ product }) => {
-    const productName = product.name || product.title || 'Unknown Product';
-    const productPrice = product.price || 0;
-    const productOriginalPrice = product.original_price || product.price;
-    const productDiscount = product.discount || 0;
-    const productRating = product.rating || 0;
-    const productReviews = product.reviews || 0;
-    // Use the first image from the images array or fallback to the single image
-    const productImage = (product.images && product.images[0]) || product.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop';
-    const productFreeDelivery = product.free_delivery !== false;
-
-    return (
-      <div
-        onClick={() => navigate(`/product/${encodeURIComponent(productName)}`)}
-        className="bg-white rounded-md overflow-hidden hover:shadow-lg transition-all cursor-pointer"
-      >
-        {/* Image Container */}
-        <div className="relative bg-gray-50 overflow-hidden group aspect-square">
-          <img
-            src={productImage}
-            alt={productName}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            onError={(e) => {
-              e.target.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop';
-            }}
-          />
-          
-          {/* Wishlist Button */}
-          <button
-            onClick={(e) => handleWishlistClick(e, product)}
-            className={`absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center shadow-sm transition-all ${
-              isInWishlist(product.id)
-                ? 'bg-white'
-                : 'bg-white/90 hover:bg-white'
-            }`}
-          >
-            <Heart
-              size={14}
-              className={isInWishlist(product.id) ? 'fill-red-500 text-red-500' : 'text-gray-600'}
-            />
-          </button>
-
-          {/* Discount Badge */}
-          {productDiscount > 0 && (
-            <div className="absolute top-1.5 left-1.5 bg-red-500 text-white px-1.5 py-0.5 rounded text-[11px] font-semibold shadow-sm">
-              {productDiscount}% OFF
-            </div>
-          )}
-        </div>
-
-        {/* Product Info */}
-        <div className="p-2.5">
-          {/* Product Name */}
-          <h3 className="text-[13px] font-medium text-gray-900 line-clamp-2 mb-1.5 leading-tight">
-            {productName}
-          </h3>
-
-          {/* Price Section */}
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="text-[15px] font-bold text-gray-900">₹{productPrice}</span>
-            {productOriginalPrice > productPrice && (
-              <>
-                <span className="text-[12px] text-gray-400 line-through">
-                  ₹{productOriginalPrice}
-                </span>
-                <span className="text-[11px] text-green-600 font-medium">
-                  {productDiscount}% off
-                </span>
-              </>
-            )}
-          </div>
-
-          {/* Free Delivery Badge */}
-          {productFreeDelivery && (
-            <p className="text-[11px] text-gray-600 mb-1">Free Delivery</p>
-          )}
-
-          {/* Rating */}
-          <div className="flex items-center gap-1.5">
-            {productRating > 0 && (
-              <>
-                <div className="flex items-center gap-0.5 bg-green-600 text-white px-1.5 py-0.5 rounded-sm">
-                  <Star size={10} fill="white" strokeWidth={0} />
-                  <span className="text-[11px] font-semibold">{productRating.toFixed(1)}</span>
-                </div>
-                <span className="text-[11px] text-gray-500">({productReviews})</span>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center pb-24">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#9c1c80] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600 text-sm">Loading...</p>
-        </div>
-      </div>
-    );
+  function scrollTrending(dir) {
+    if (!trendingRef.current) return;
+    trendingRef.current.scrollBy({ left: dir * 340, behavior: 'smooth' });
   }
 
   return (
-    <div className="min-h-screen bg-white pb-24 md:pb-0">
-      {/* ===== MOBILE LAYOUT ===== */}
-      <div className="md:hidden">
-        {/* Navbar is handled by Navbar component - it includes:
-            - Free Delivery bar
-            - Logo + Search + Menu
-            - Delivery Location bar
-        */}
+    <div className="shop ms-home">
+      {/* Animated Offer Marquee */}
+      <div className="ms-marquee" aria-label="Storefront highlights">
+        <div className="ms-marquee__track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((text, idx) => (
+            <span key={idx}>
+              <Sparkles size={13} /> {text}
+            </span>
+          ))}
+        </div>
+      </div>
 
-        {/* Category Carousel - Circular like Meesho */}
-        <div className="bg-white py-3 border-b border-gray-100">
-          <div className="flex gap-4 px-4 overflow-x-auto scrollbar-hide">
-            {categoryData.map((cat, idx) => (
-              <button
-                key={idx}
-                onClick={() => navigate(cat.name === 'Categories' ? '/categories' : `/category/${cat.name}`)}
-                className="flex flex-col items-center gap-2 flex-shrink-0"
-              >
-                {cat.icon ? (
-                  // Special pink gradient icon for "Categories"
-                  <div className="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center shadow-sm border border-pink-200">
-                    <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                      <rect x="3" y="3" width="7" height="7" rx="1.5" fill="#f9a8d4"/>
-                      <rect x="14" y="3" width="7" height="7" rx="1.5" fill="#be185d"/>
-                      <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#be185d"/>
-                      <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#f9a8d4"/>
-                    </svg>
-                  </div>
-                ) : (
-                  // Regular image for other categories
-                  <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-50 shadow-sm">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop';
-                      }}
-                    />
-                  </div>
-                )}
-                <span className="text-xs text-gray-800 text-center max-w-[70px] leading-tight">
-                  {cat.name}
+      {/* Auto-Playing Hero Carousel */}
+      <section
+        className={`ms-hero ${activeSlide.theme}`}
+        aria-roledescription="carousel"
+        aria-label="Featured promotions"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX.current;
+          if (Math.abs(dx) > 40) {
+            setSlide((s) => (s + (dx < 0 ? 1 : HERO_SLIDES.length - 1)) % HERO_SLIDES.length);
+          }
+        }}
+      >
+        <div className="ms-hero__text" key={activeSlide.id}>
+          <span className="ms-hero__pill">
+            <Sparkles size={14} /> {activeSlide.badge}
+          </span>
+          <h1>{activeSlide.title}</h1>
+          <p>{activeSlide.subtitle}</p>
+          <div className="ms-hero__actions">
+            <Link to={activeSlide.to} className="ms-hero__btn ms-shine">
+              {activeSlide.cta} <ArrowRight size={17} />
+            </Link>
+            <a href="#catalog" className="ms-hero__ghost">
+              Browse All
+            </a>
+          </div>
+        </div>
+
+        <div className="ms-hero__pics" aria-hidden="true">
+          {slidePics.map((src, i) => (
+            <img key={`${activeSlide.id}-${i}`} src={src} alt="" className={`ms-float-${i}`} />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="ms-hero__arrow ms-hero__arrow--prev"
+          aria-label="Previous slide"
+          onClick={() => setSlide((s) => (s + HERO_SLIDES.length - 1) % HERO_SLIDES.length)}
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <button
+          type="button"
+          className="ms-hero__arrow ms-hero__arrow--next"
+          aria-label="Next slide"
+          onClick={() => setSlide((s) => (s + 1) % HERO_SLIDES.length)}
+        >
+          <ChevronRight size={20} />
+        </button>
+
+        <div className="ms-hero__dots" role="tablist" aria-label="Carousel slides">
+          {HERO_SLIDES.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === slide}
+              aria-label={`Slide ${idx + 1}: ${item.badge}`}
+              className={`${idx === slide ? 'is-active' : ''} ${paused ? 'is-paused' : ''}`}
+              onClick={() => setSlide(idx)}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Trust Strip */}
+      <Reveal>
+        <div className="ms-trust" aria-label="Demo storefront highlights">
+          <span>
+            <RotateCcw size={18} />
+            <b>7 Days</b> Easy Return
+          </span>
+          <span>
+            <Banknote size={18} />
+            <b>Cash</b> on Delivery
+          </span>
+          <span>
+            <Tag size={18} />
+            <b>Lowest</b> Prices
+          </span>
+          <span>
+            <ShieldCheck size={18} />
+            <b>Quality</b> Checked
+          </span>
+        </div>
+      </Reveal>
+
+      {/* Shop by Category */}
+      <Reveal>
+        <section className="ms-cats">
+          <div className="ms-sec-head">
+            <h2>Shop by Category</h2>
+            <Link to="/categories" className="ms-sec-link">
+              View All →
+            </Link>
+          </div>
+          <nav aria-label="Shop by category">
+            {CATEGORIES.map(([key, label]) => (
+              <Link key={key} to={'/category/' + encodeURIComponent(key)}>
+                <span className="ms-cats__img">
+                  {tiles[key] ? (
+                    <img src={tiles[key]} alt={label} loading="lazy" />
+                  ) : (
+                    <span className="ms-skel-circle" />
+                  )}
                 </span>
-              </button>
+                <span>{label}</span>
+              </Link>
+            ))}
+          </nav>
+        </section>
+      </Reveal>
+
+      {/* Curated Style Banners (Top Categories to Choose From) */}
+      <Reveal>
+        <section className="ms-editorial" aria-label="Top styles to choose from">
+          <div className="ms-sec-head">
+            <h2>Top Styles to Choose From</h2>
+            <span className="ms-sec-sub">Curated collections across fashion, jewellery &amp; living</span>
+          </div>
+          <div className="ms-editorial__grid">
+            <Link to="/category/Kurtis%20and%20suits" className="ms-ed-card ms-ed-card--wide">
+              {tiles['Kurtis and suits'] && <img src={tiles['Kurtis and suits']} alt="Women's Ethnic Store" loading="lazy" />}
+              <div className="ms-ed-card__overlay">
+                <span>FESTIVE WARDROBE</span>
+                <h3>Women&apos;s Ethnic Store</h3>
+                <em>Explore Sarees &amp; Kurtis →</em>
+              </div>
+            </Link>
+
+            <Link to="/category/Men" className="ms-ed-card">
+              {tiles['Men'] && <img src={tiles['Men']} alt="Men's Fashion" loading="lazy" />}
+              <div className="ms-ed-card__overlay">
+                <span>EVERYDAY BASICS</span>
+                <h3>Men&apos;s Fashion</h3>
+                <em>Shop Shirts &amp; Tees →</em>
+              </div>
+            </Link>
+
+            <Link to="/category/Jewellery" className="ms-ed-card">
+              {tiles['Jewellery'] && <img src={tiles['Jewellery']} alt="Jewellery & Accessories" loading="lazy" />}
+              <div className="ms-ed-card__overlay">
+                <span>SPARKLE &amp; SHINE</span>
+                <h3>Jewellery Picks</h3>
+                <em>Shop Accessories →</em>
+              </div>
+            </Link>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Brand Collections + Popular Brands Lavender Carousel */}
+      <Reveal>
+        <BrandsSection tiles={tiles} />
+      </Reveal>
+
+      {/* Budget Store with Live Countdown */}
+      <Reveal>
+        <section className="ms-budget" aria-label="Budget Store">
+          <div className="ms-sec-head">
+            <h2>Budget Store</h2>
+            <span className="ms-countdown" aria-label="Daily deals countdown">
+              <Clock size={14} /> Daily Deals refresh in <strong>{countdown}</strong>
+            </span>
+          </div>
+          <div className="ms-budget__grid">
+            {BUDGET_CARDS.map((b) => (
+              <Link key={b.label} to={b.to} className={`ms-budget__card ms-shine ${b.accent}`}>
+                <strong>{b.label}</strong>
+                <span>{b.sub}</span>
+                <em>Shop Now →</em>
+              </Link>
             ))}
           </div>
-        </div>
+        </section>
+      </Reveal>
 
-        {/* Banner - Removed "Lowest prices best quality shopping" */}
-
-        {/* Premium Phones */}
-        {premiumPhones.length > 0 && (
-          <div className="py-4 bg-white">
-            <div className="px-4 mb-3 flex justify-between items-center">
-              <h2 className="text-base font-bold text-gray-900">📱 Premium Smartphones</h2>
-              <button 
-                onClick={() => navigate('/search?q=premium')}
-                className="text-xs text-[#9c1c80] font-semibold"
-              >
-                View All
+      {/* Trending Now & Top Rated Deals */}
+      <Reveal>
+        <section className="ms-trending" aria-label="Trending Now and Top Rated Deals">
+          <div className="ms-sec-head">
+            <h2>
+              <Flame size={22} className="ms-flame" /> Trending Now &amp; Top Rated Deals
+            </h2>
+            <div className="ms-trending__ctrls">
+              <button type="button" aria-label="Scroll left" onClick={() => scrollTrending(-1)}>
+                <ChevronLeft size={18} />
               </button>
-            </div>
-            <div className="flex overflow-x-auto gap-3 px-4 pb-2 scrollbar-hide">
-              {premiumPhones.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-36">
-                  <ProductCard product={product} />
-                </div>
-              ))}
+              <button type="button" aria-label="Scroll right" onClick={() => scrollTrending(1)}>
+                <ChevronRight size={18} />
+              </button>
             </div>
           </div>
-        )}
 
-        {/* Budget Phones */}
-        {budgetPhones.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">📱 Budget Phones Under ₹20,000</h2>
-              <button 
-                onClick={() => navigate('/search?q=budget')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {budgetPhones.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Mobile Phones */}
-        {mobilePhones.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">📱 All Mobile Phones</h2>
-              <button 
-                onClick={() => navigate('/category/Electronics')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {mobilePhones.slice(0, 8).map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Electronics */}
-        {electronics.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">🎧 Electronics & Gadgets</h2>
-              <button 
-                onClick={() => navigate('/category/Electronics')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {electronics.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Best Deals Carousel */}
-        {bestDeals.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">🔥 Best Deals</h2>
-              <button 
-                onClick={() => navigate('/search?q=discount')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {bestDeals.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Trending Now */}
-        {trendingProducts.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">⭐ Trending Now</h2>
-              <button 
-                onClick={() => navigate('/search?q=rating')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {trendingProducts.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Fashion For You */}
-        {fashionProducts.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">👗 Fashion For You</h2>
-              <button 
-                onClick={() => navigate('/category/Fashion')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {fashionProducts.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Home & Kitchen */}
-        {homeProducts.length > 0 && (
-          <div className="py-3 border-b border-gray-100">
-            <div className="px-3 mb-2 flex justify-between items-center">
-              <h2 className="text-sm font-bold text-gray-900">🏠 Home & Kitchen</h2>
-              <button 
-                onClick={() => navigate('/category/Home')}
-                className="text-xs text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-2 px-3 pb-2">
-              {homeProducts.map((product) => (
-                <div key={product.id} className="flex-shrink-0 w-32">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Products For You Section */}
-        <div className="px-3 py-3">
-          <h3 className="text-sm font-bold text-gray-900 mb-2">Products For You</h3>
-          
-          {/* Filter Bar */}
-          <div className="flex gap-2 mb-3 overflow-x-auto pb-2">
-            <button 
-              className="text-xs px-2 py-1 border border-gray-300 rounded-full whitespace-nowrap text-gray-700 flex items-center"
-              onClick={() => setSortBy(sortBy === 'price_low' ? 'price_high' : 'price_low')}
-            >
-              <span>↑↓ Sort</span>
-            </button>
-            <button 
-              className="text-xs px-2 py-1 border border-gray-300 rounded-full whitespace-nowrap text-gray-700 flex items-center"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <span>Category ▼</span>
-            </button>
-            <button 
-              className="text-xs px-2 py-1 border border-gray-300 rounded-full whitespace-nowrap text-gray-700 flex items-center"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <span>Gender ▼</span>
-            </button>
-            <button 
-              className="text-xs px-2 py-1 border border-gray-300 rounded-full whitespace-nowrap text-gray-700 flex items-center"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <Filter size={12} className="mr-1" />
-              <span>Filters</span>
-            </button>
-          </div>
-
-          {/* Filter Panel */}
-          {showFilters && (
-            <div className="bg-white border border-gray-200 rounded-lg p-3 mb-3">
-              <div className="flex justify-between items-center mb-2">
-                <h4 className="font-medium text-gray-900">Filters</h4>
-                <button 
-                  onClick={resetFilters}
-                  className="text-xs text-purple-600"
-                >
-                  Reset
-                </button>
-              </div>
-              
-              {/* Category Filter */}
-              <div className="mb-3">
-                <label className="text-xs font-medium text-gray-700 mb-1 block">Category</label>
-                <select 
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full text-xs border border-gray-300 rounded p-1"
-                >
-                  <option value="">All Categories</option>
-                  <option value="Electronics">Electronics</option>
-                  <option value="Fashion">Fashion</option>
-                  <option value="Home">Home & Kitchen</option>
-                  <option value="Mobile">Mobile Phones</option>
-                </select>
-              </div>
-              
-              {/* Gender Filter */}
-              <div className="mb-3">
-                <label className="text-xs font-medium text-gray-700 mb-1 block">Gender</label>
-                <select 
-                  value={selectedGender}
-                  onChange={(e) => setSelectedGender(e.target.value)}
-                  className="w-full text-xs border border-gray-300 rounded p-1"
-                >
-                  <option value="">All</option>
-                  {genderOptions.map(gender => (
-                    <option key={gender} value={gender}>{gender}</option>
-                  ))}
-                </select>
-              </div>
-              
-              {/* Sort By */}
-              <div className="mb-3">
-                <label className="text-xs font-medium text-gray-700 mb-1 block">Sort By</label>
-                <select 
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full text-xs border border-gray-300 rounded p-1"
-                >
-                  <option value="">Default</option>
-                  {sortOptions.map(option => (
-                    <option key={option.value} value={option.value}>{option.label}</option>
-                  ))}
-                </select>
-              </div>
-              
-              <button 
-                onClick={() => setShowFilters(false)}
-                className="w-full bg-purple-600 text-white text-xs py-1.5 rounded"
-              >
-                Apply Filters
-              </button>
-            </div>
-          )}
-
-          {/* Error Message */}
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded p-2 mb-3">
-              <p className="text-red-700 text-xs">Error: {error}</p>
-              <button
-                onClick={fetchProducts}
-                className="mt-2 px-3 py-1 bg-[#9c1c80] text-white rounded text-xs"
-              >
-                Retry
-              </button>
-            </div>
-          )}
-
-          {/* Products Grid */}
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 gap-2">
-              {filteredProducts.slice(0, 20).map((product) => (
-                <ProductCard key={product.id || product._id} product={product} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8">
-              <p className="text-gray-500 text-sm">No products available</p>
-              <button
-                onClick={fetchProducts}
-                className="mt-4 px-4 py-2 bg-[#9c1c80] text-white rounded text-sm"
-              >
-                Retry
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ===== DESKTOP LAYOUT ===== */}
-      <div className="hidden md:block container mx-auto px-4 py-8">
-        {/* Categories Section */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-4 text-gray-900">Shop by Category</h2>
-          <div className="grid grid-cols-5 gap-4">
-            {categoryData.map((cat, idx) => (
-              <button
-                key={idx}
-                onClick={() => navigate(`/category/${cat.name}`)}
-                className="rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
-              >
-                <div className="relative h-48 overflow-hidden bg-gray-200">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      e.target.src = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop';
-                    }}
-                  />
-                </div>
-                <div className="p-3 bg-white text-center">
-                  <p className="font-semibold text-gray-900 text-sm">{cat.name}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Premium Phones */}
-        {premiumPhones.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">📱 Premium Smartphones</h2>
-              <button 
-                onClick={() => navigate('/search?q=premium')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {premiumPhones.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Budget Phones */}
-        {budgetPhones.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">📱 Budget Phones Under ₹20,000</h2>
-              <button 
-                onClick={() => navigate('/search?q=budget')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {budgetPhones.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Mobile Phones */}
-        {mobilePhones.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">📱 All Mobile Phones</h2>
-              <button 
-                onClick={() => navigate('/category/Electronics')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {mobilePhones.slice(0, 10).map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Electronics */}
-        {electronics.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">🎧 Electronics & Gadgets</h2>
-              <button 
-                onClick={() => navigate('/category/Electronics')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {electronics.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Best Deals Carousel */}
-        {bestDeals.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">🔥 Best Deals</h2>
-              <button 
-                onClick={() => navigate('/search?q=discount')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {bestDeals.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Trending Now */}
-        {trendingProducts.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">⭐ Trending Now</h2>
-              <button 
-                onClick={() => navigate('/search?q=rating')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {trendingProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Fashion For You */}
-        {fashionProducts.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">👗 Fashion For You</h2>
-              <button 
-                onClick={() => navigate('/category/Fashion')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {fashionProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Home & Kitchen */}
-        {homeProducts.length > 0 && (
-          <div className="py-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">🏠 Home & Kitchen</h2>
-              <button 
-                onClick={() => navigate('/category/Home')}
-                className="text-sm text-purple-600 font-medium"
-              >
-                View All
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-4">
-              {homeProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Products Section with Filters */}
-        <div className="mt-8">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-2xl font-bold text-gray-900">Products For You</h2>
-            
-            {/* Desktop Filters */}
-            <div className="flex gap-3">
-              <select 
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="border border-gray-300 rounded px-3 py-1 text-sm"
-              >
-                <option value="">All Categories</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Fashion">Fashion</option>
-                <option value="Home">Home & Kitchen</option>
-                <option value="Mobile">Mobile Phones</option>
-              </select>
-              
-              <select 
-                value={selectedGender}
-                onChange={(e) => setSelectedGender(e.target.value)}
-                className="border border-gray-300 rounded px-3 py-1 text-sm"
-              >
-                <option value="">All Genders</option>
-                {genderOptions.map(gender => (
-                  <option key={gender} value={gender}>{gender}</option>
+          <div className="ms-trending__track" ref={trendingRef}>
+            {trendingLoading
+              ? Array.from({ length: 6 }).map((_, i) => (
+                  <div className="ms-skel-card" key={i} aria-hidden="true">
+                    <div className="ms-skel-img" />
+                    <div className="ms-skel-line w-80" />
+                    <div className="ms-skel-line w-55" />
+                    <div className="ms-skel-line w-40" />
+                  </div>
+                ))
+              : trending.map((p) => (
+                  <div className="ms-trending__slide" key={p.id}>
+                    <ProductCard product={p} />
+                  </div>
                 ))}
-              </select>
-              
-              <select 
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="border border-gray-300 rounded px-3 py-1 text-sm"
-              >
-                <option value="">Sort By</option>
-                {sortOptions.map(option => (
-                  <option key={option.value} value={option.value}>{option.label}</option>
-                ))}
-              </select>
-              
-              <button 
-                onClick={resetFilters}
-                className="border border-gray-300 rounded px-3 py-1 text-sm text-purple-600"
-              >
-                Reset
-              </button>
-            </div>
           </div>
-          
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-4 gap-4">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id || product._id} product={product} />
+        </section>
+      </Reveal>
+
+      {/* Top Rated Picks */}
+      {topRated.length > 0 && (
+        <Reveal>
+          <section className="ms-trending" aria-label="Top Rated Picks">
+            <div className="ms-sec-head">
+              <h2>Top Rated Picks</h2>
+              <Link to="/search?sort=rating" className="ms-sec-link">
+                View All →
+              </Link>
+            </div>
+            <div className="ms-trending__track">
+              {topRated.map((p) => (
+                <div className="ms-trending__slide" key={p.id}>
+                  <ProductCard product={p} />
+                </div>
               ))}
             </div>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-gray-500">No products available</p>
-              <button
-                onClick={fetchProducts}
-                className="mt-4 px-4 py-2 bg-[#9c1c80] text-white rounded"
-              >
-                Retry
-              </button>
+          </section>
+        </Reveal>
+      )}
+
+      {/* Daily Essentials */}
+      {essentials.length > 0 && (
+        <Reveal>
+          <section className="ms-trending" aria-label="Daily Essentials">
+            <div className="ms-sec-head">
+              <h2>Daily Essentials &amp; Pantry</h2>
+              <Link to="/category/Grocery%20and%20daily%20essentials" className="ms-sec-link">
+                Shop Essentials →
+              </Link>
             </div>
-          )}
-        </div>
-      </div>
+            <div className="ms-trending__track">
+              {essentials.map((p) => (
+                <div className="ms-trending__slide" key={p.id}>
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+      )}
+
+      {/* Recently Viewed (auto-appears once user views any product) */}
+      <RecentlyViewed />
+
+      {/* Products For You */}
+      <Catalog embedded />
     </div>
   );
-};
-
-export default Home;
+}

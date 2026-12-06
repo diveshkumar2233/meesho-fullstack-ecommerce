@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 from models.product import Product
@@ -239,7 +239,7 @@ async def seed_database():
         }
     ]
     
-    product_docs = [Product(**prod).dict() for prod in products]
+    product_docs = [Product(**prod, images=[prod["image"]]).dict() for prod in products]
     await db.products.insert_many(product_docs)
     print(f"✓ Seeded {len(products)} products")
     
@@ -248,3 +248,4 @@ async def seed_database():
 
 if __name__ == "__main__":
     asyncio.run(seed_database())
+

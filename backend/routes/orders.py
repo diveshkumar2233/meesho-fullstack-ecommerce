@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Depends
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from mysql_store import Database
 from models.order import Order, OrderCreate, TrackingEvent
 from middleware.auth import get_current_user
 import uuid
@@ -13,50 +13,18 @@ async def get_db():
     from server import db
     return db
 
-@router.post("")
-async def create_order(
-    order_data: OrderCreate,
-    current_user: dict = Depends(get_current_user),
-    db = Depends(get_db)
-):
-    # Create initial tracking event
-    initial_tracking = TrackingEvent(
-        status="pending",
-        description="Order placed successfully"
-    )
-    
-    order = Order(
-        **order_data.dict(),
-        user_id=current_user["user_id"],
-        tracking_events=[initial_tracking]
-    )
-    
-    await db.orders.insert_one(order.dict())
-    return {"order": order.dict()}
+from fastapi import Header
+from uuid import UUID
+from services.checkout import place_order
 
-# New endpoint for guest orders
+@router.post("")
+def create_order(order_data: OrderCreate, current_user=Depends(get_current_user), idempotency_key: Optional[UUID]=Header(None)):
+    return {"order": place_order(order_data,current_user["user_id"],idempotency_key)}
+
 @router.post("/guest")
-async def create_guest_order(
-    order_data: OrderCreate,
-    db = Depends(get_db)
-):
-    # Generate a unique user ID for guest
-    guest_user_id = f"guest_{str(uuid.uuid4())}"
-    
-    # Create initial tracking event
-    initial_tracking = TrackingEvent(
-        status="pending",
-        description="Order placed successfully"
-    )
-    
-    order = Order(
-        **order_data.dict(),
-        user_id=guest_user_id,
-        tracking_events=[initial_tracking]
-    )
-    
-    await db.orders.insert_one(order.dict())
-    return {"order": order.dict(), "guest_user_id": guest_user_id}
+def create_guest_order(order_data: OrderCreate, idempotency_key: Optional[UUID]=Header(None)):
+    order = place_order(order_data,None,idempotency_key)
+    return {"order": order, "guest_user_id":order["user_id"]}
 
 @router.get("")
 async def get_orders(
@@ -67,7 +35,7 @@ async def get_orders(
     return {"orders": orders}
 
 class OrderStatusUpdate(BaseModel):
-    status: Literal['pending', 'confirmed', 'shipped', 'out_for_delivery', 'delivered', 'cancelled']
+    status: Literal['confirmed','packed','shipped','out_for_delivery','delivered','cancelled','return_requested','returned','refund_initiated','refunded']
     location: Optional[str] = None
     description: Optional[str] = None
 
@@ -82,40 +50,18 @@ async def get_order(
         raise HTTPException(status_code=404, detail="Order not found")
     return {"order": order}
 
+from services.fulfillment import transition
+from fastapi.responses import PlainTextResponse
+
 @router.post("/{order_id}/track")
-async def update_order_tracking(
-    order_id: str,
-    tracking_update: OrderStatusUpdate,
-    current_user: dict = Depends(get_current_user),
-    db = Depends(get_db)
-):
-    # In a real application, this would be restricted to admins/sellers
-    # For now, we'll allow it for demonstration purposes
-    order = await db.orders.find_one({"id": order_id, "user_id": current_user["user_id"]})
-    if not order:
-        raise HTTPException(status_code=404, detail="Order not found")
-    
-    # Create new tracking event
-    new_tracking = TrackingEvent(
-        status=tracking_update.status,
-        location=tracking_update.location,
-        description=tracking_update.description
-    )
-    
-    # Update order status and add tracking event
-    await db.orders.update_one(
-        {"id": order_id},
-        {
-            "$set": {
-                "order_status": tracking_update.status,
-                "updated_at": datetime.utcnow()
-            },
-            "$push": {
-                "tracking_events": new_tracking.dict()
-            }
-        }
-    )
-    
-    # Fetch updated order
-    updated_order = await db.orders.find_one({"id": order_id}, {"_id": 0})
-    return {"order": updated_order}
+def update_order_tracking(order_id: str, tracking_update: OrderStatusUpdate, current_user=Depends(get_current_user)):
+    return {"order": transition(order_id,current_user,tracking_update.status,tracking_update.location,tracking_update.description)}
+
+@router.get("/{order_id}/invoice",response_class=PlainTextResponse)
+async def invoice(order_id: str, current_user=Depends(get_current_user), db=Depends(get_db)):
+    result = await get_order(order_id,current_user,db)
+    order = result["order"]
+    lines = ["PORTFOLIO STORE - DEMO INVOICE",order["id"],order["created_at"],""]
+    lines += [f"{i['quantity']} x {i['name']} @ INR {i['price']:.2f}" for i in order["items"]]
+    lines += ["",f"Total INR {order['total_amount']:.2f}",f"Payment method: {order['payment_method']}"]
+    return PlainTextResponse("\n".join(lines),headers={"Content-Disposition":'attachment; filename="invoice.txt"'})

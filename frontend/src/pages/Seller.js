@@ -1,3 +1,4 @@
+﻿import axios from 'axios';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -8,8 +9,9 @@ import { Input } from '../components/ui/input';
 import { sellerAPI } from '../services/api';
 
 const Seller = () => {
-  const { user } = useAuth();
+  const { user, loading:authLoading } = useAuth();
   const navigate = useNavigate();
+  const [operations,setOperations]=useState(null);
   const [sellerProfile, setSellerProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
@@ -21,12 +23,14 @@ const Seller = () => {
   });
 
   useEffect(() => {
+    if(authLoading)return;
     if (!user) {
       navigate('/login');
       return;
     }
+    if(user.role==="seller" || user.role==="admin")axios.get(process.env.REACT_APP_BACKEND_URL+"/api/sellers/operations").then(r=>setOperations(r.data)).catch(()=>setOperations(null));
     fetchSellerProfile();
-  }, [user]);
+  }, [user,authLoading]);
 
   const fetchSellerProfile = async () => {
     try {
@@ -211,7 +215,7 @@ const Seller = () => {
                     />
                   )}
                   <div>
-                    <h1 className="text-2xl font-bold">{sellerProfile.shop_name}</h1>
+                    <h1 className="text-2xl font-bold">{sellerProfile.shop_name}</h1><Button onClick={()=>navigate("/admin")}>Manage products and inventory</Button>
                     <div className="flex items-center gap-2 mt-2">
                       <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
                       <span className="font-semibold">{sellerProfile.rating.toFixed(1)}</span>
@@ -230,6 +234,7 @@ const Seller = () => {
               </div>
             </div>
 
+            {operations && <section className="bg-white p-4 mb-4"><h2>Supplier orders</h2><p>Delivered sales ₹{operations.delivered_sales}</p>{operations.lines.length ? operations.lines.map((l,i)=><p key={l.order_id+i}>{l.order_id} · {l.name} × {l.quantity} · {l.status} · ₹{l.amount}</p>) : <p>No supplier orders yet.</p>}</section>}
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
               <Card className="p-4">
@@ -352,3 +357,6 @@ const Seller = () => {
 };
 
 export default Seller;
+
+
+

@@ -1,3 +1,4 @@
+﻿import axios from 'axios';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { productAPI, uploadAPI } from '../services/api';
@@ -11,7 +12,7 @@ import ImagePreview from '../components/ImagePreview';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -42,9 +43,12 @@ const AdminDashboard = () => {
   const [additionalImageFiles, setAdditionalImageFiles] = useState([]);
   const [pdfFiles, setPdfFiles] = useState([]); // PDF files
   const [isUploading, setIsUploading] = useState(false);
+  const [overview,setOverview]=useState(null);
   const [uploadErrors, setUploadErrors] = useState([]);
 
   useEffect(() => {
+    if (authLoading) return;
+    if (user?.role==='admin') axios.get(process.env.REACT_APP_BACKEND_URL+'/api/admin/overview').then(r=>setOverview(r.data)).catch(()=>setOverview(null));
     // Check if user is admin/seller
     if (!user || (user.role !== 'seller' && user.role !== 'admin')) {
       navigate('/');
@@ -52,12 +56,13 @@ const AdminDashboard = () => {
     }
     
     fetchProducts();
-  }, [user, navigate]);
+  }, [user, navigate, authLoading]);
 
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await productAPI.getAll();
+      const endpoint = user.role === 'admin' ? '/api/admin/products' : '/api/sellers/my-products/list';
+      const {data:response} = await axios.get(process.env.REACT_APP_BACKEND_URL+endpoint);
       let productsArray = [];
       if (Array.isArray(response)) {
         productsArray = response;
@@ -327,7 +332,8 @@ const AdminDashboard = () => {
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{user?.role==="admin"?"Admin dashboard":"Supplier inventory"}</h1>
+          {overview && <div>{Object.entries(overview).map(([label,n])=><span className="mr-3" key={label}>{n} {label}</span>)}</div>}
           <div className="flex gap-2">
             <Button onClick={() => navigate('/admin/orders')} variant="outline">
               Manage Orders
@@ -727,6 +733,7 @@ const AdminDashboard = () => {
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">{product.name}</div>
                           <div className="text-sm text-gray-500">{product.seller_name || 'Unknown Seller'}</div>
+                          {product.approval_status==='pending' && <span>Pending approval {user.role==='admin' && <button onClick={async()=>{try{await axios.post(process.env.REACT_APP_BACKEND_URL+'/api/admin/products/'+product.id+'/approve');fetchProducts();}catch{alert('Approval failed');}}}>Approve</button>}</span>}
                         </div>
                       </div>
                     </td>
@@ -786,3 +793,4 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+

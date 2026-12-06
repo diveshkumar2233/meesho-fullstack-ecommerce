@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
 from typing import Optional, List
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from mysql_store import Database
 from models.product import Product, ProductCreate, ProductUpdate
 from middleware.auth import get_current_user
 from datetime import datetime
@@ -27,7 +27,7 @@ async def get_products(
     skip: int = Query(0, ge=0),
     db = Depends(get_db)
 ):
-    query = {}
+    query = {"approval_status":{"$ne":"pending"}}
     
     if category:
         query["category"] = category
@@ -71,6 +71,8 @@ async def get_product(product_id: str, db = Depends(get_db)):
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     
+    if product.get("approval_status") == "pending":
+        raise HTTPException(404,"Product is pending approval")
     return {"product": product}
 
 @router.post("")
@@ -110,6 +112,7 @@ async def create_product(
     if "updated_at" in product_dict:
         product_dict["updated_at"] = product_dict["updated_at"].isoformat()
     
+    product_dict["approval_status"] = "approved" if user_role=="admin" else "pending"
     await db.products.insert_one(product_dict)
     
     # Remove MongoDB's _id field if it exists
@@ -153,9 +156,9 @@ async def update_product(
     updated_product = await db.products.find_one({"id": product_id}, {"_id": 0})
     
     # Convert datetime objects to strings for proper JSON serialization
-    if updated_product and "created_at" in updated_product:
+    if updated_product and isinstance(updated_product.get("created_at"), datetime):
         updated_product["created_at"] = updated_product["created_at"].isoformat()
-    if updated_product and "updated_at" in updated_product:
+    if updated_product and isinstance(updated_product.get("updated_at"), datetime):
         updated_product["updated_at"] = updated_product["updated_at"].isoformat()
     
     return {"product": updated_product}
@@ -185,3 +188,5 @@ async def delete_product(
     
     await db.products.delete_one({"id": product_id})
     return {"success": True, "message": "Product deleted"}
+
+

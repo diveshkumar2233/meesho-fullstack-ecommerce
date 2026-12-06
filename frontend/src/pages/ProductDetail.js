@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Star, Heart, Share2, ShoppingCart, Truck, RotateCcw, StarHalf, ChevronLeft, ChevronRight } from 'lucide-react';
 import { productAPI } from '../services/api';
@@ -9,6 +9,8 @@ import { useCart } from '../context/CartContext';
 import { Badge } from '../components/ui/badge';
 import { Progress } from '../components/ui/progress';
 import ProductCard from '../components/ProductCard';
+import RecentlyViewed, { recordRecentlyViewed } from '../components/RecentlyViewed';
+import { toast } from '../hooks/use-toast';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -28,6 +30,9 @@ const ProductDetail = () => {
   const [selectedColor, setSelectedColor] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [pin,setPin]=useState("");
+  const [delivery,setDelivery]=useState("");
+  const [zoom,setZoom]=useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -42,6 +47,7 @@ const ProductDetail = () => {
   // Fetch reviews and recommended products after product is loaded
   useEffect(() => {
     if (product && product.name) {
+      recordRecentlyViewed(product);
       fetchReviews();
       fetchRecommendedProducts();
     }
@@ -127,16 +133,21 @@ const ProductDetail = () => {
     const sizeToUse = selectedSize || (product.sizes && product.sizes.length > 0 ? product.sizes[0] : null);
     const colorToUse = selectedColor || (product.colors && product.colors.length > 0 ? product.colors[0] : null);
     
-    addToCart(product, quantity, sizeToUse, colorToUse);
+    return addToCart(product, quantity, sizeToUse, colorToUse);
   };
 
-  const handleShare = () => {
+  const handleShare = async () => {
     if (navigator.share) {
-      navigator.share({
-        title: product.name,
-        text: `Check out ${product.name} on Meesho`,
-        url: window.location.href,
-      });
+      try {
+        await navigator.share({ title: product.name, text: `Check out ${product.name}`, url: window.location.href });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast({ title: 'Link Copied!', description: 'Product link copied to clipboard.' });
+    } catch {
+      toast({ title: 'Share Link', description: window.location.href });
     }
   };
 
@@ -182,9 +193,8 @@ const ProductDetail = () => {
           </Button>
           <Button
             className="flex-1 bg-purple-600 hover:bg-purple-700 text-white"
-            onClick={() => {
-              handleAddToCart();
-              navigate('/cart');
+            onClick={async () => {
+                      if(await handleAddToCart()) navigate('/checkout');
             }}
           >
             Buy Now
@@ -204,6 +214,8 @@ const ProductDetail = () => {
                 className="w-full h-80 md:h-[500px] object-contain rounded-lg"
               />
               
+              <button type="button" className="absolute top-2 right-2 bg-white rounded px-2 py-1" onClick={()=>setZoom(true)}>Zoom</button>
+              {zoom && <div role="dialog" aria-label="Product image" className="fixed inset-0 bg-black/90 z-50 grid place-items-center"><button autoFocus className="absolute top-4 right-4 text-white" onClick={()=>setZoom(false)}>Close image</button><img src={currentImage} alt={product.name} className="max-w-full max-h-screen"/></div>}
               {/* Navigation Arrows */}
               {productImages.length > 1 && (
                 <>
@@ -269,6 +281,7 @@ const ProductDetail = () => {
           <div className="md:pb-0 pb-20">
             <Card className="p-4 md:p-6 mb-4">
               <h1 className="text-xl md:text-3xl font-bold mb-2 text-gray-900">{product.name}</h1>
+              {product.source_url && <a className="text-sm text-purple-800 underline" href={product.source_url} target="_blank" rel="noreferrer">View current listing on Meesho</a>}
               
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex items-center bg-green-600 text-white px-2 py-1 rounded gap-1">
@@ -289,6 +302,9 @@ const ProductDetail = () => {
               </div>
 
               <p className="text-gray-600 mb-4 text-sm md:text-base">{product.description}</p>
+              {product.demo && <p className="text-xs text-purple-800 mb-3">Portfolio sample · illustrated product with demo ratings and reviews</p>}
+              <form onSubmit={e=>{e.preventDefault();setDelivery(/^[1-9][0-9]{5}$/.test(pin)?"Valid Indian PIN format. Demo shipping only.":"Enter a six-digit Indian PIN.");}}><label>Delivery PIN <input className="border rounded p-1" inputMode="numeric" maxLength={6} value={pin} onChange={e=>setPin(e.target.value)}/></label> <button>Check</button><p role="status">{delivery}</p></form>
+              <p>Stock: {product.stock} · {product.sku || product.id}</p>
 
               {/* Product Details */}
               <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
@@ -332,7 +348,7 @@ const ProductDetail = () => {
             </Card>
 
             {/* Size Selection */}
-            {product.sizes && product.sizes.length > 1 && (
+            {product.sizes && product.sizes.length > 0 && (
               <Card className="p-4 md:p-6 mb-4">
                 <h3 className="font-semibold mb-3 text-gray-900">Select Size</h3>
                 <div className="flex flex-wrap gap-2">
@@ -351,7 +367,7 @@ const ProductDetail = () => {
             )}
 
             {/* Color Selection */}
-            {product.colors && product.colors.length > 1 && (
+            {product.colors && product.colors.length > 0 && (
               <Card className="p-4 md:p-6 mb-4">
                 <h3 className="font-semibold mb-3 text-gray-900">Select Color</h3>
                 <div className="flex flex-wrap gap-2">
@@ -400,9 +416,8 @@ const ProductDetail = () => {
                   <Button
                     variant="outline"
                     className="flex-1"
-                    onClick={() => {
-                      handleAddToCart();
-                      navigate('/cart');
+                    onClick={async () => {
+                      if(await handleAddToCart()) navigate('/checkout');
                     }}
                   >
                     Buy Now
@@ -527,10 +542,10 @@ const ProductDetail = () => {
                       <span className="text-sm text-gray-600 ml-1">{review.rating}</span>
                     </div>
                   </div>
-                  <p className="text-gray-600 mb-2">{review.comment}</p>
+                  <p className="text-gray-600 mb-2">{review.review || review.comment}</p>
                   <div className="flex items-center gap-4 text-sm text-gray-500">
-                    <span>{new Date(review.date).toLocaleDateString()}</span>
-                    {review.verified && (
+                    <span>{new Date(review.created_at || review.date).toLocaleDateString()}</span>
+                    {review.verified_purchase && (
                       <span className="bg-green-100 text-green-800 px-2 py-1 rounded">Verified Purchase</span>
                     )}
                   </div>
@@ -596,9 +611,14 @@ const ProductDetail = () => {
             </Card>
           </div>
         )}
+        <RecentlyViewed excludeId={product.id} />
       </div>
     </div>
   );
 };
 
 export default ProductDetail;
+
+
+
+

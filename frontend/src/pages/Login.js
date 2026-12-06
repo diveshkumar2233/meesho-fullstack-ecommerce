@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/button';
@@ -8,7 +8,7 @@ import { Label } from '../components/ui/label';
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
-  const [formData, setFormData] = useState({ name: '', email: '', password: '', phone: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', phone: '', role:'customer' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login, register } = useAuth();
@@ -33,7 +33,7 @@ const Login = () => {
           setError(result.error);
         }
       } else {
-        const result = await register(formData.name, formData.email, formData.password, formData.phone);
+        const result = await register(formData.name, formData.email, formData.password, formData.phone, formData.role);
         if (result.success) {
           // Check if user is admin and redirect accordingly
           if (result.user && (result.user.role === 'admin' || result.user.role === 'seller')) {
@@ -92,6 +92,7 @@ const Login = () => {
 
           {!isLogin && (
             <div>
+              <label>Account type <select value={formData.role} onChange={e=>setFormData({...formData,role:e.target.value})}><option value="customer">Customer</option><option value="seller">Supplier</option></select></label><br/>
               <Label htmlFor="phone">Phone Number</Label>
               <Input
                 id="phone"
@@ -121,7 +122,7 @@ const Login = () => {
           >
             {loading ? 'Please wait...' : isLogin ? 'Login' : 'Sign Up'}
           </Button>
-        </form>
+        </form><a href="/recovery" className="text-purple-800 underline">Forgot password or verify email</a>
 
         <div className="text-center mt-4">
           <button
@@ -138,3 +139,4 @@ const Login = () => {
 };
 
 export default Login;
+

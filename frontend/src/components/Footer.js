@@ -1,130 +1,60 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Twitter, Youtube, Mail, Phone } from 'lucide-react';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300 mt-16">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About */}
-          <div>
-            <h3 className="text-white text-lg font-semibold mb-4">Shop Non-Stop on Meesho</h3>
-            <p className="text-sm mb-4">
-              Trusted by more than 1 Crore Indians. Cash on Delivery | Free Delivery
-            </p>
-            <div className="flex gap-4 mt-4">
-              <a href="#" className="hover:text-pink-500 transition-colors">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="hover:text-pink-500 transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="hover:text-pink-500 transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="hover:text-pink-500 transition-colors">
-                <Youtube className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Careers */}
-          <div>
-            <h3 className="text-white text-lg font-semibold mb-4">Careers</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Become a Supplier
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Hall of Fame
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Sitemap
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Help */}
-          <div>
-            <h3 className="text-white text-lg font-semibold mb-4">Help</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Shipping
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Returns
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="hover:text-pink-500 transition-colors">
-                  Track Order
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-white text-lg font-semibold mb-4">Contact Us</h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4" />
-                <span>support@meesho.com</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
-                <span>1800-890-6999</span>
-              </li>
-            </ul>
-            <div className="mt-4">
-              <p className="text-xs">Download the Meesho App</p>
-              <div className="flex gap-2 mt-2">
-                <div className="h-10 w-28 bg-gray-800 rounded flex items-center justify-center text-xs">
-                  Google Play
-                </div>
-                <div className="h-10 w-28 bg-gray-800 rounded flex items-center justify-center text-xs">
-                  App Store
-                </div>
-              </div>
-            </div>
-          </div>
+    <footer className="ms-footer">
+      <div className="ms-footer__grid">
+        <div className="ms-footer__brand">
+          <h3>meesho</h3>
+          <p>
+            A modern full-stack e-commerce storefront built with React, FastAPI, and MySQL.
+            Designed as an educational &amp; portfolio demonstration inspired by Indian social commerce.
+          </p>
+          <span className="ms-footer__badge">Independent Portfolio Project · Not affiliated with Meesho</span>
         </div>
 
-        {/* Bottom */}
-        <div className="border-t border-gray-800 mt-8 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <p>&copy; 2025 Meesho. All rights reserved.</p>
-            <div className="flex gap-6">
-              <Link to="#" className="hover:text-pink-500 transition-colors">
-                Privacy Policy
-              </Link>
-              <Link to="#" className="hover:text-pink-500 transition-colors">
-                Terms of Service
-              </Link>
-              <Link to="#" className="hover:text-pink-500 transition-colors">
-                Refund Policy
-              </Link>
-            </div>
-          </div>
+        <div>
+          <h4>Shop Categories</h4>
+          <ul>
+            <li><Link to="/category/Sarees">Women Ethnic &amp; Sarees</Link></li>
+            <li><Link to="/category/Women%20Western">Women Western</Link></li>
+            <li><Link to="/category/Men">Men</Link></li>
+            <li><Link to="/category/Kids">Kids</Link></li>
+            <li><Link to="/category/Jewellery">Jewellery</Link></li>
+            <li><Link to="/category/Electronics">Electronics</Link></li>
+            <li><Link to="/category/Home%20and%20kitchen">Home &amp; Kitchen</Link></li>
+          </ul>
         </div>
+
+        <div>
+          <h4>Useful Links</h4>
+          <ul>
+            <li><Link to="/info/about">About This Project</Link></li>
+            <li><Link to="/info/privacy">Privacy Policy</Link></li>
+            <li><Link to="/info/terms">Terms &amp; Conditions</Link></li>
+            <li><Link to="/info/returns">Return Policy (Demo)</Link></li>
+            <li><Link to="/info/shipping">Shipping Information</Link></li>
+            <li><Link to="/info/credits">Image Credits &amp; Licences</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><Link to="/help">Help Centre &amp; FAQs</Link></li>
+            <li><Link to="/orders">Order Tracking</Link></li>
+            <li><Link to="/supplier">Become a Supplier</Link></li>
+            <li><Link to="/account">My Account</Link></li>
+            <li><Link to="/wishlist">Saved Wishlist</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="ms-footer__bottom">
+        <span>© {new Date().getFullYear()} Independent E-Commerce Portfolio Demo. All orders are local/sandbox demonstrations.</span>
+        <span>Photography via Unsplash &amp; Pexels royalty-free licences.</span>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

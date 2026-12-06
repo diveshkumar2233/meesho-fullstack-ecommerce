@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from mysql_store import Database
 from models.coupon import Coupon, CouponCreate, CouponValidate, CouponResponse, CouponValidationResponse
-from middleware.auth import get_current_user
+from routes.admin import verify_admin
 from datetime import datetime
 from typing import List, Optional
 
@@ -14,8 +14,8 @@ async def get_db():
 @router.post("", response_model=CouponResponse)
 async def create_coupon(
     coupon: CouponCreate,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    current_user: dict = Depends(verify_admin),
+    db: Database = Depends(get_db)
 ):
     """Create a new coupon (Admin only)"""
     # Check if user is admin (you can add role-based access control)
@@ -32,12 +32,12 @@ async def create_coupon(
 
 @router.get("", response_model=List[CouponResponse])
 async def get_active_coupons(
-    db: AsyncIOMotorDatabase = Depends(get_db),
+    db: Database = Depends(get_db),
     skip: int = Query(0, ge=0),
     limit: int = Query(10, ge=1, le=100)
 ):
     """Get all active coupons"""
-    now = datetime.utcnow()
+    now = datetime.utcnow().isoformat()
     coupons = await db.coupons.find(
         {
             "is_active": True,
@@ -51,7 +51,7 @@ async def get_active_coupons(
 @router.post("/validate")
 async def validate_coupon(
     validation: CouponValidate,
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    db: Database = Depends(get_db)
 ):
     """Validate a coupon code"""
     coupon = await db.coupons.find_one(
@@ -65,7 +65,7 @@ async def validate_coupon(
             message="Coupon code not found"
         )
     
-    now = datetime.utcnow()
+    now = datetime.utcnow().isoformat()
     
     # Check if coupon is active
     if not coupon.get("is_active"):
@@ -85,7 +85,7 @@ async def validate_coupon(
     if validation.cart_total < coupon.get("min_purchase_amount", 0):
         return CouponValidationResponse(
             is_valid=False,
-            message=f"Minimum purchase amount of ₹{coupon.get('min_purchase_amount')} required"
+            message=f"Minimum purchase amount of ?{coupon.get('min_purchase_amount')} required"
         )
     
     # Calculate discount
@@ -114,7 +114,7 @@ async def validate_coupon(
 @router.get("/{coupon_code}", response_model=CouponResponse)
 async def get_coupon(
     coupon_code: str,
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    db: Database = Depends(get_db)
 ):
     """Get coupon details by code"""
     coupon = await db.coupons.find_one(
@@ -129,8 +129,8 @@ async def get_coupon(
 async def update_coupon(
     coupon_id: str,
     coupon_update: dict,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    current_user: dict = Depends(verify_admin),
+    db: Database = Depends(get_db)
 ):
     """Update a coupon (Admin only)"""
     result = await db.coupons.update_one(
@@ -150,8 +150,8 @@ async def update_coupon(
 @router.delete("/{coupon_id}")
 async def delete_coupon(
     coupon_id: str,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = Depends(get_db)
+    current_user: dict = Depends(verify_admin),
+    db: Database = Depends(get_db)
 ):
     """Delete a coupon (Admin only)"""
     result = await db.coupons.delete_one({"id": coupon_id})
@@ -160,3 +160,6 @@ async def delete_coupon(
         raise HTTPException(status_code=404, detail="Coupon not found")
     
     return {"message": "Coupon deleted successfully"}
+
+
+

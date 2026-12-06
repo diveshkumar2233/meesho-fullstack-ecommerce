@@ -1,0 +1,8 @@
+{
+  "short_name": "Meesho",
+  "name": "Meesho Clone - E-Commerce Storefront",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#9f2089",
+  "background_color": "#ffffff"
+}

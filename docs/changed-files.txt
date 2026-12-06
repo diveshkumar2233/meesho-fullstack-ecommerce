@@ -1,0 +1,304 @@
+﻿ M .gitignore
+ M backend/middleware/auth.py
+ M backend/models/order.py
+ M backend/models/product.py
+ M backend/models/user.py
+ M backend/requirements.txt
+ M backend/routes/addresses.py
+ M backend/routes/admin.py
+ M backend/routes/auth.py
+ M backend/routes/categories.py
+ M backend/routes/coupons.py
+ M backend/routes/orders.py
+ M backend/routes/payments.py
+ M backend/routes/products.py
+ M backend/routes/reviews.py
+ M backend/routes/sellers.py
+ M backend/routes/upload.py
+ M backend/seed_data.py
+ M backend/server.py
+ M backend/utils/auth.py
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/App.js
+ M frontend/src/components/Footer.js
+ M frontend/src/components/Navbar.js
+ M frontend/src/components/PaymentSuccessModal.js
+ M frontend/src/components/ProductCard.js
+ M frontend/src/context/AuthContext.js
+ M frontend/src/context/CartContext.js
+ M frontend/src/pages/Account.js
+ M frontend/src/pages/AdminDashboard.js
+ M frontend/src/pages/AdminOrders.js
+ M frontend/src/pages/Cart.js
+ M frontend/src/pages/CategoryPage.js
+ M frontend/src/pages/Checkout.js
+ M frontend/src/pages/Home.js
+ M frontend/src/pages/Login.js
+ M frontend/src/pages/OrderDetail.js
+ M frontend/src/pages/Orders.js
+ M frontend/src/pages/PaymentPage.js
+ M frontend/src/pages/ProductDetail.js
+ M frontend/src/pages/Seller.js
+ M frontend/src/services/api.js
+ M frontend/yarn.lock
+?? backend/.env.example
+?? backend/alembic.ini
+?? backend/import_listings.py
+?? backend/meesho_listings.json
+?? backend/migrate_mysql.py
+?? backend/migrations/env.py
+?? backend/migrations/script.py.mako
+?? backend/migrations/versions/0001_storefront.py
+?? backend/migrations/versions/0002_catalog_checkout.py
+?? backend/migrations/versions/0003_baskets.py
+?? backend/mysql_store.py
+?? backend/open_mysql.py
+?? backend/routes/account.py
+?? backend/routes/basket.py
+?? backend/routes/catalog.py
+?? backend/schema.py
+?? backend/seed_portfolio.py
+?? backend/seed_storefront.py
+?? backend/services/checkout.py
+?? backend/services/fulfillment.py
+?? backend/start_backend.py
+?? backend/storefront_catalog.json
+?? docs/PORTFOLIO.md
+?? docs/QA.md
+?? docs/screenshots/home-1440.png
+?? docs/screenshots/home-390.png
+?? docs/screenshots/home-820.png
+?? frontend/public/catalog/demo-1.webp
+?? frontend/public/catalog/demo-100.webp
+?? frontend/public/catalog/demo-101.webp
+?? frontend/public/catalog/demo-102.webp
+?? frontend/public/catalog/demo-103.webp
+?? frontend/public/catalog/demo-118.webp
+?? frontend/public/catalog/demo-119.webp
+?? frontend/public/catalog/demo-120.webp
+?? frontend/public/catalog/demo-162.webp
+?? frontend/public/catalog/demo-163.webp
+?? frontend/public/catalog/demo-164.webp
+?? frontend/public/catalog/demo-165.webp
+?? frontend/public/catalog/demo-166.webp
+?? frontend/public/catalog/demo-172.webp
+?? frontend/public/catalog/demo-173.webp
+?? frontend/public/catalog/demo-174.webp
+?? frontend/public/catalog/demo-175.webp
+?? frontend/public/catalog/demo-176.webp
+?? frontend/public/catalog/demo-177.webp
+?? frontend/public/catalog/demo-178.webp
+?? frontend/public/catalog/demo-179.webp
+?? frontend/public/catalog/demo-180.webp
+?? frontend/public/catalog/demo-181.webp
+?? frontend/public/catalog/demo-185.webp
+?? frontend/public/catalog/demo-186.webp
+?? frontend/public/catalog/demo-187.webp
+?? frontend/public/catalog/demo-188.webp
+?? frontend/public/catalog/demo-189.webp
+?? frontend/public/catalog/demo-2.webp
+?? frontend/public/catalog/demo-3.webp
+?? frontend/public/catalog/demo-4.webp
+?? frontend/public/catalog/demo-43.webp
+?? frontend/public/catalog/demo-44.webp
+?? frontend/public/catalog/demo-45.webp
+?? frontend/public/catalog/demo-46.webp
+?? frontend/public/catalog/demo-47.webp
+?? frontend/public/catalog/demo-48.webp
+?? frontend/public/catalog/demo-49.webp
+?? frontend/public/catalog/demo-5.webp
+?? frontend/public/catalog/demo-50.webp
+?? frontend/public/catalog/demo-51.webp
+?? frontend/public/catalog/demo-52.webp
+?? frontend/public/catalog/demo-83.webp
+?? frontend/public/catalog/demo-84.webp
+?? frontend/public/catalog/demo-85.webp
+?? frontend/public/catalog/demo-86.webp
+?? frontend/public/catalog/demo-87.webp
+?? frontend/public/catalog/demo-99.webp
+?? frontend/public/catalog/meesho-408t62.webp
+?? frontend/public/catalog/meesho-5v2bcw.webp
+?? frontend/public/catalog/meesho-68xz9t.webp
+?? frontend/public/catalog/meesho-6cje78.webp
+?? frontend/public/catalog/meesho-6qlzmo.webp
+?? frontend/public/catalog/meesho-6wayy6.webp
+?? frontend/public/catalog/meesho-77jne5.webp
+?? frontend/public/catalog/meesho-78zyj7.webp
+?? frontend/public/catalog/meesho-79y691.webp
+?? frontend/public/catalog/meesho-7fxgsi.webp
+?? frontend/public/catalog/meesho-7qvkax.webp
+?? frontend/public/catalog/meesho-87vu6n.webp
+?? frontend/public/catalog/meesho-89kp5c.webp
+?? frontend/public/catalog/meesho-8ylw7m.webp
+?? frontend/public/catalog/meesho-8zwvcy.webp
+?? frontend/public/catalog/meesho-91utkk.webp
+?? frontend/public/catalog/original-0.jpg
+?? frontend/public/catalog/original-1.jpg
+?? frontend/public/catalog/original-10.jpg
+?? frontend/public/catalog/original-11.jpg
+?? frontend/public/catalog/original-2.jpg
+?? frontend/public/catalog/original-3.jpg
+?? frontend/public/catalog/original-4.jpg
+?? frontend/public/catalog/original-5.jpg
+?? frontend/public/catalog/original-6.jpg
+?? frontend/public/catalog/original-7.jpg
+?? frontend/public/catalog/original-8.jpg
+?? frontend/public/catalog/original-9.jpg
+?? frontend/public/demo-art/1f375-0-detail.svg
+?? frontend/public/demo-art/1f375-0-front.svg
+?? frontend/public/demo-art/1f375-1-detail.svg
+?? frontend/public/demo-art/1f375-1-front.svg
+?? frontend/public/demo-art/1f375-2-detail.svg
+?? frontend/public/demo-art/1f375-2-front.svg
+?? frontend/public/demo-art/1f375-3-detail.svg
+?? frontend/public/demo-art/1f375-3-front.svg
+?? frontend/public/demo-art/1f375-4-detail.svg
+?? frontend/public/demo-art/1f375-4-front.svg
+?? frontend/public/demo-art/1f375.svg
+?? frontend/public/demo-art/1f392-0-detail.svg
+?? frontend/public/demo-art/1f392-0-front.svg
+?? frontend/public/demo-art/1f392-1-detail.svg
+?? frontend/public/demo-art/1f392-1-front.svg
+?? frontend/public/demo-art/1f392-2-detail.svg
+?? frontend/public/demo-art/1f392-2-front.svg
+?? frontend/public/demo-art/1f392-3-detail.svg
+?? frontend/public/demo-art/1f392-3-front.svg
+?? frontend/public/demo-art/1f392-4-detail.svg
+?? frontend/public/demo-art/1f392-4-front.svg
+?? frontend/public/demo-art/1f392.svg
+?? frontend/public/demo-art/1f3a7-0-detail.svg
+?? frontend/public/demo-art/1f3a7-0-front.svg
+?? frontend/public/demo-art/1f3a7-1-detail.svg
+?? frontend/public/demo-art/1f3a7-1-front.svg
+?? frontend/public/demo-art/1f3a7-2-detail.svg
+?? frontend/public/demo-art/1f3a7-2-front.svg
+?? frontend/public/demo-art/1f3a7-3-detail.svg
+?? frontend/public/demo-art/1f3a7-3-front.svg
+?? frontend/public/demo-art/1f3a7-4-detail.svg
+?? frontend/public/demo-art/1f3a7-4-front.svg
+?? frontend/public/demo-art/1f3a7.svg
+?? frontend/public/demo-art/1f454-0-detail.svg
+?? frontend/public/demo-art/1f454-0-front.svg
+?? frontend/public/demo-art/1f454-1-detail.svg
+?? frontend/public/demo-art/1f454-1-front.svg
+?? frontend/public/demo-art/1f454-2-detail.svg
+?? frontend/public/demo-art/1f454-2-front.svg
+?? frontend/public/demo-art/1f454-3-detail.svg
+?? frontend/public/demo-art/1f454-3-front.svg
+?? frontend/public/demo-art/1f454-4-detail.svg
+?? frontend/public/demo-art/1f454-4-front.svg
+?? frontend/public/demo-art/1f454.svg
+?? frontend/public/demo-art/1f455-0-detail.svg
+?? frontend/public/demo-art/1f455-0-front.svg
+?? frontend/public/demo-art/1f455-1-detail.svg
+?? frontend/public/demo-art/1f455-1-front.svg
+?? frontend/public/demo-art/1f455-2-detail.svg
+?? frontend/public/demo-art/1f455-2-front.svg
+?? frontend/public/demo-art/1f455-3-detail.svg
+?? frontend/public/demo-art/1f455-3-front.svg
+?? frontend/public/demo-art/1f455-4-detail.svg
+?? frontend/public/demo-art/1f455-4-front.svg
+?? frontend/public/demo-art/1f455.svg
+?? frontend/public/demo-art/1f457-0-detail.svg
+?? frontend/public/demo-art/1f457-0-front.svg
+?? frontend/public/demo-art/1f457-1-detail.svg
+?? frontend/public/demo-art/1f457-1-front.svg
+?? frontend/public/demo-art/1f457-2-detail.svg
+?? frontend/public/demo-art/1f457-2-front.svg
+?? frontend/public/demo-art/1f457-3-detail.svg
+?? frontend/public/demo-art/1f457-3-front.svg
+?? frontend/public/demo-art/1f457-4-detail.svg
+?? frontend/public/demo-art/1f457-4-front.svg
+?? frontend/public/demo-art/1f457.svg
+?? frontend/public/demo-art/1f458-0-detail.svg
+?? frontend/public/demo-art/1f458-0-front.svg
+?? frontend/public/demo-art/1f458-1-detail.svg
+?? frontend/public/demo-art/1f458-1-front.svg
+?? frontend/public/demo-art/1f458-2-detail.svg
+?? frontend/public/demo-art/1f458-2-front.svg
+?? frontend/public/demo-art/1f458-3-detail.svg
+?? frontend/public/demo-art/1f458-3-front.svg
+?? frontend/public/demo-art/1f458-4-detail.svg
+?? frontend/public/demo-art/1f458-4-front.svg
+?? frontend/public/demo-art/1f458.svg
+?? frontend/public/demo-art/1f45f-0-detail.svg
+?? frontend/public/demo-art/1f45f-0-front.svg
+?? frontend/public/demo-art/1f45f-1-detail.svg
+?? frontend/public/demo-art/1f45f-1-front.svg
+?? frontend/public/demo-art/1f45f-2-detail.svg
+?? frontend/public/demo-art/1f45f-2-front.svg
+?? frontend/public/demo-art/1f45f-3-detail.svg
+?? frontend/public/demo-art/1f45f-3-front.svg
+?? frontend/public/demo-art/1f45f-4-detail.svg
+?? frontend/public/demo-art/1f45f-4-front.svg
+?? frontend/public/demo-art/1f45f.svg
+?? frontend/public/demo-art/1f484-0-detail.svg
+?? frontend/public/demo-art/1f484-0-front.svg
+?? frontend/public/demo-art/1f484-1-detail.svg
+?? frontend/public/demo-art/1f484-1-front.svg
+?? frontend/public/demo-art/1f484-2-detail.svg
+?? frontend/public/demo-art/1f484-2-front.svg
+?? frontend/public/demo-art/1f484-3-detail.svg
+?? frontend/public/demo-art/1f484-3-front.svg
+?? frontend/public/demo-art/1f484-4-detail.svg
+?? frontend/public/demo-art/1f484-4-front.svg
+?? frontend/public/demo-art/1f484.svg
+?? frontend/public/demo-art/1f48d-0-detail.svg
+?? frontend/public/demo-art/1f48d-0-front.svg
+?? frontend/public/demo-art/1f48d-1-detail.svg
+?? frontend/public/demo-art/1f48d-1-front.svg
+?? frontend/public/demo-art/1f48d-2-detail.svg
+?? frontend/public/demo-art/1f48d-2-front.svg
+?? frontend/public/demo-art/1f48d-3-detail.svg
+?? frontend/public/demo-art/1f48d-3-front.svg
+?? frontend/public/demo-art/1f48d-4-detail.svg
+?? frontend/public/demo-art/1f48d-4-front.svg
+?? frontend/public/demo-art/1f48d.svg
+?? frontend/public/demo-art/1f4d3-0-detail.svg
+?? frontend/public/demo-art/1f4d3-0-front.svg
+?? frontend/public/demo-art/1f4d3-1-detail.svg
+?? frontend/public/demo-art/1f4d3-1-front.svg
+?? frontend/public/demo-art/1f4d3-2-detail.svg
+?? frontend/public/demo-art/1f4d3-2-front.svg
+?? frontend/public/demo-art/1f4d3-3-detail.svg
+?? frontend/public/demo-art/1f4d3-3-front.svg
+?? frontend/public/demo-art/1f4d3-4-detail.svg
+?? frontend/public/demo-art/1f4d3-4-front.svg
+?? frontend/public/demo-art/1f4d3.svg
+?? frontend/public/demo-art/1f97b-0-detail.svg
+?? frontend/public/demo-art/1f97b-0-front.svg
+?? frontend/public/demo-art/1f97b-1-detail.svg
+?? frontend/public/demo-art/1f97b-1-front.svg
+?? frontend/public/demo-art/1f97b-2-detail.svg
+?? frontend/public/demo-art/1f97b-2-front.svg
+?? frontend/public/demo-art/1f97b-3-detail.svg
+?? frontend/public/demo-art/1f97b-3-front.svg
+?? frontend/public/demo-art/1f97b-4-detail.svg
+?? frontend/public/demo-art/1f97b-4-front.svg
+?? frontend/public/demo-art/1f97b.svg
+?? frontend/public/demo-art/2615-0-detail.svg
+?? frontend/public/demo-art/2615-0-front.svg
+?? frontend/public/demo-art/2615-1-detail.svg
+?? frontend/public/demo-art/2615-1-front.svg
+?? frontend/public/demo-art/2615-2-detail.svg
+?? frontend/public/demo-art/2615-2-front.svg
+?? frontend/public/demo-art/2615-3-detail.svg
+?? frontend/public/demo-art/2615-3-front.svg
+?? frontend/public/demo-art/2615-4-detail.svg
+?? frontend/public/demo-art/2615-4-front.svg
+?? frontend/public/demo-art/2615.svg
+?? frontend/public/demo-art/ATTRIBUTION.txt
+?? frontend/public/storefront/collection.webp
+?? frontend/public/storefront/shopping.webp
+?? frontend/src/components/Catalog.js
+?? frontend/src/pages/AccountRecovery.js
+?? frontend/src/pages/Addresses.js
+?? frontend/src/pages/Storefront.css
+?? frontend/src/services/razorpay.js
+?? start-local.ps1
+?? tests/portfolio/browser-checkout.cjs
+?? tests/portfolio/browser.cjs
+?? tests/portfolio/test_checkout.py
+?? tests/portfolio/test_operations.py
+?? tests/portfolio/test_sandbox.py

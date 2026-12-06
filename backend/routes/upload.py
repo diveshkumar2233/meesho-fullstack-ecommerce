@@ -47,6 +47,13 @@ def validate_file(file: UploadFile):
             detail=f"File too large: {file.filename}. Maximum size is {max_size / (1024*1024)} MB"
         )
     
+    header=file.file.read(12)
+    file.file.seek(0)
+    signatures={".jpg":header.startswith(b"\xff\xd8\xff"),".jpeg":header.startswith(b"\xff\xd8\xff"),
+                ".png":header.startswith(b"\x89PNG\r\n\x1a\n"),".gif":header.startswith((b"GIF87a",b"GIF89a")),
+                ".webp":header[:4]==b"RIFF" and header[8:12]==b"WEBP",".pdf":header.startswith(b"%PDF-")}
+    if not signatures[file_extension]:
+        raise HTTPException(422,"File content does not match its extension")
     return file_type
 
 @router.post("/image")
@@ -137,3 +144,4 @@ async def upload_multiple_images(
 
 # Serve uploaded files
 from fastapi.staticfiles import StaticFiles
+

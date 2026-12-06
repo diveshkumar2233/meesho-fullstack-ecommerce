@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { CheckCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
@@ -14,7 +14,7 @@ const PaymentSuccessModal = ({ isOpen, onClose, orderId, amount, paymentMethod }
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-12 h-12 text-green-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Payment Successful!</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Order received</h2>
           <p className="text-gray-600">Your order has been placed successfully</p>
         </div>
 
@@ -25,27 +25,13 @@ const PaymentSuccessModal = ({ isOpen, onClose, orderId, amount, paymentMethod }
             <span className="font-semibold text-gray-900">{orderId}</span>
           </div>
           <div className="flex justify-between mb-3 pb-3 border-b">
-            <span className="text-gray-600">Amount Paid:</span>
+            <span className="text-gray-600">{paymentMethod==='COD'?'Due on delivery':'Sandbox payment amount'}</span>
             <span className="font-semibold text-green-600">₹{amount}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-600">Payment Method:</span>
             <span className="font-semibold text-gray-900 uppercase">{paymentMethod}</span>
           </div>
-        </div>
-
-        {/* Success Message */}
-        <div className="mb-6">
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-            <p className="text-green-800 text-sm">
-              ✓ Payment confirmed<br/>
-              ✓ Order confirmation sent to your email<br/>
-              ✓ Track your order in "My Orders"
-            </p>
-          </div>
-          <p className="text-sm text-gray-600">
-            Your order will be delivered within 5-7 business days
-          </p>
         </div>
 
         {/* Action Buttons */}
@@ -70,3 +56,5 @@ const PaymentSuccessModal = ({ isOpen, onClose, orderId, amount, paymentMethod }
 };
 
 export default PaymentSuccessModal;
+
+

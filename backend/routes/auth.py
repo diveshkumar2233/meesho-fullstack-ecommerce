@@ -1,5 +1,7 @@
+from routes.account import issue_session
+from fastapi import Response
 from fastapi import APIRouter, HTTPException, status, Depends
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from mysql_store import Database
 from models.user import User, UserCreate, UserLogin, UserResponse
 from utils.auth import get_password_hash, verify_password, create_access_token
 from middleware.auth import get_current_user
@@ -11,7 +13,7 @@ async def get_db():
     return db
 
 @router.post("/register")
-async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+async def register(user_data: UserCreate, response: Response, db: Database = Depends(get_db)):
     # Check if user exists
     existing_user = await db.users.find_one({"email": user_data.email})
     if existing_user:
@@ -35,7 +37,7 @@ async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = Depends(get
     await db.users.insert_one(user.dict())
     
     # Create token with role information
-    token = create_access_token(data={"user_id": user.id, "email": user.email, "role": user.role})
+    token = issue_session(user.id,response)
     
     return {
         "token": token,
@@ -43,7 +45,7 @@ async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = Depends(get
     }
 
 @router.post("/login")
-async def login(credentials: UserLogin, db: AsyncIOMotorDatabase = Depends(get_db)):
+async def login(credentials: UserLogin, response: Response, db: Database = Depends(get_db)):
     # Find user
     user_data = await db.users.find_one({"email": credentials.email})
     if not user_data:
@@ -60,7 +62,7 @@ async def login(credentials: UserLogin, db: AsyncIOMotorDatabase = Depends(get_d
         )
     
     # Create token with role information
-    token = create_access_token(data={"user_id": user_data["id"], "email": user_data["email"], "role": user_data["role"]})
+    token = issue_session(user_data["id"],response)
     
     user_response = UserResponse(**user_data)
     
@@ -70,9 +72,11 @@ async def login(credentials: UserLogin, db: AsyncIOMotorDatabase = Depends(get_d
     }
 
 @router.get("/me")
-async def get_me(current_user: dict = Depends(get_current_user), db: AsyncIOMotorDatabase = Depends(get_db)):
+async def get_me(current_user: dict = Depends(get_current_user), db: Database = Depends(get_db)):
     user_data = await db.users.find_one({"id": current_user["user_id"]})
     if not user_data:
         raise HTTPException(status_code=404, detail="User not found")
     
     return {"user": UserResponse(**user_data).dict()}
+
+

@@ -7,7 +7,7 @@ class OrderItem(BaseModel):
     product_id: str
     name: str
     price: float
-    quantity: int
+    quantity: int = Field(ge=1, le=100)
     selected_size: str
     selected_color: str
     image: str
@@ -19,7 +19,7 @@ class ShippingAddress(BaseModel):
     address: str
     city: str
     state: str
-    pincode: str
+    pincode: str = Field(pattern=r"^[1-9][0-9]{5}$")
 
 class PaymentDetails(BaseModel):
     upi_id: Optional[str] = None
@@ -34,7 +34,7 @@ class TrackingEvent(BaseModel):
 class Order(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_id: str
-    items: List[OrderItem]
+    items: List[OrderItem] = Field(min_length=1,max_length=100)
     shipping_address: ShippingAddress
     payment_method: Literal['cod', 'upi', 'card', 'netbanking']
     payment_details: Optional[PaymentDetails] = None
@@ -46,7 +46,8 @@ class Order(BaseModel):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 class OrderCreate(BaseModel):
-    items: List[OrderItem]
+    coupon_code: Optional[str] = None
+    items: List[OrderItem] = Field(min_length=1,max_length=100)
     shipping_address: ShippingAddress
     payment_method: Literal['cod', 'upi', 'card', 'netbanking']
     payment_details: Optional[PaymentDetails] = None

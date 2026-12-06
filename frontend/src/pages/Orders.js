@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Package, Truck, CheckCircle, Clock } from 'lucide-react';
 import { orderAPI } from '../services/api';
@@ -8,6 +8,7 @@ import { Badge } from '../components/ui/badge';
 
 const Orders = () => {
   const navigate = useNavigate();
+  const [error,setError]=useState("");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,10 +19,11 @@ const Orders = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
+      setError("");
       const data = await orderAPI.getAll();
       setOrders(data.orders || []);
     } catch (error) {
-      console.error('Error fetching orders:', error);
+      setError([401,403].includes(error.response?.status)?"Sign in to see your orders.":"Orders could not load.");
     } finally {
       setLoading(false);
     }
@@ -66,6 +68,7 @@ const Orders = () => {
     );
   }
 
+  if(error)return <section className="p-8 text-center"><p role="alert">{error}</p><button onClick={fetchOrders}>Retry</button> · <button onClick={()=>navigate("/login")}>Sign in</button></section>;
   if (orders.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 py-16">
@@ -163,3 +166,4 @@ const Orders = () => {
 };
 
 export default Orders;
+

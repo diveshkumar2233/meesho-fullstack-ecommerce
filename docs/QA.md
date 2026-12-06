@@ -1,0 +1,25 @@
+﻿# Verification report
+
+The local application contained 596 products, 17 categories and 520 seeded reviews at verification. The 520 new items are 13 illustrated product families × five editions × eight demo brands.
+
+| Module | UI | API and MySQL | Verification and security scope | Result |
+| --- | --- | --- | --- | --- |
+| Browse and search | Homepage, menus, autocomplete, search results, filters, pagination | Parameterized SQL, indexed category and price | Combined category, size, availability, price and sorting; product images; three browser widths | PASS for tested paths |
+| Product detail | Gallery, zoom, size and colour, demo review label | Detail, stock and review lookup | Opened by search and used in browser checkout. Zoom and delivery PIN widget were not independently tested | PARTIAL |
+| Accounts | Sign in, register, edit profile, recovery | Role validation, expiring access token, rotating HTTP-only refresh cookie, logout | Registration, login, refresh and revocation passed. Reset code single-use tested with substituted mail transport. Real SMTP transport untested | PARTIAL |
+| Basket and wishlist | Cart and wishlist actions | MySQL basket rows, owner isolation and quantity checks | Customer A/B isolation, refresh persistence, add to cart on desktop, tablet and mobile | PASS for tested paths |
+| Address book | Add/edit/remove and select at checkout | Owner-scoped CRUD | Create and cross-user read restriction tested | PARTIAL |
+| COD checkout | Address, payment selection, confirmation | Order transaction, stock locks, replay key and total validation | Real browser checkout against isolated API; duplicate submission, stock, mismatched total and persisted invoice verified | PASS |
+| Online payment | Conditional Razorpay Test checkout | Gateway order, HMAC, capture and signed webhook handling | Missing credentials and mismatched amount guards tested. No gateway transaction or webhook delivery tested | NOT TESTED end to end |
+| Orders and returns | My orders, detail, invoice, cancel, review and return request | Atomic status transitions and tracking history | Cancellation restored stock; admin delivery sequence, post-delivery review and return request through returned status passed | PARTIAL; replacements and actual refund reconciliation outstanding |
+| Supplier | Profile and product inventory, supplier order lines | Owner checks, stock updates and pending approval | Profile creation, product creation, inventory edit and cross-supplier rejection tested via API | PARTIAL; shipping per supplier, settlements and notifications outstanding |
+| Admin | Product and order interfaces, overview | Database totals, product approval, admin order status updates | Customer access rejection, approval and fulfillment tested via API | PARTIAL; full moderation, banner editor, settings and audit console outstanding |
+| Database and migrations | MySQL client and Swagger | Baseline document tables plus new indexed catalog, checkout and basket schema | Database dumps before schema changes. Isolated fresh upgrade, downgrade and re-upgrade of revisions 0002 and 0003. Live heads, history, current, upgrade and check passed | PASS for applied revisions; complete normalization outstanding |
+| Responsive and frontend build | Three viewport widths | Browser connected to local API | Edge at 1440, 820 and 390 px; search, image load, add to cart, refresh, horizontal overflow and uncaught page errors checked. Production bundle compiled | PASS for tested journeys |
+| Security | Independent identity and portfolio notice | Role checks, local CORS, login rate limit, bounded upload size and basic signature checks | Selected authorization, checkout and isolation tests passed. Comprehensive security review, upload content scanning and concurrent-account uniqueness testing outstanding | PARTIAL |
+
+Six automated test methods passed in the isolated MySQL suite. The browser COD journey is independent of those methods. An immediate repeated suite reached the registration limit and returned 429; the repeat after the rate window passed. The production build warned about outdated browser-compatibility data.
+
+The public Meesho page supplied searchable reference text and navigation. Direct Edge access returned HTTP 403, so an official screenshot or pixel-level comparison could not be obtained. Local captures are in screenshots/home-1440.png, home-820.png and home-390.png. No deployment, external messaging or Git push was performed.
+
+Outstanding scope includes supplier-specific shipping and settlement workflows, replacement requests, automated gateway refunds, payment reservation expiry, complete admin modules and audit records, a fully normalized relational model, independent rights review for legacy assets and broader browser/security/load coverage. The current PIN widget validates format; an actual shipping serviceability provider is not connected. The admin product list and some facets still scan records. Test results support local portfolio use. A production-readiness claim would require further implementation and verification.

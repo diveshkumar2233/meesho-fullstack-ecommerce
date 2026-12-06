@@ -35,9 +35,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (name, email, password, phone) => {
+  const register = async (name, email, password, phone, role="customer") => {
     try {
-      const response = await axios.post(`${API}/auth/register`, { name, email, password, phone });
+      const response = await axios.post(`${API}/auth/register`, { name, email, password, phone, role });
       const { token, user } = response.data;
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
@@ -49,15 +49,21 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try { await axios.post(API+"/auth/logout"); } catch(e) { if (![401,403].includes(e.response?.status)) throw e; }
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     delete axios.defaults.headers.common['Authorization'];
     setUser(null);
   };
 
+  async function updateProfile(values){
+    const {data}=await axios.put(API+"/auth/profile",values);
+    localStorage.setItem("user",JSON.stringify(data.user));
+    setUser(data.user);
+  }
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, loading, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );
@@ -70,3 +76,6 @@ export const useAuth = () => {
   }
   return context;
 };
+
+
+

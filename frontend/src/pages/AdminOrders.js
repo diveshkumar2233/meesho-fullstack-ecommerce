@@ -5,13 +5,13 @@ import { toast } from '../hooks/use-toast';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Input } from '../components/ui/input';
-import { Select } from '../components/ui/select';
+import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { Package, Truck, CheckCircle, Clock } from 'lucide-react';
 
 const AdminOrders = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -20,6 +20,7 @@ const AdminOrders = () => {
   const [trackingDescription, setTrackingDescription] = useState('');
 
   useEffect(() => {
+    if (authLoading) return;
     // Check if user is admin
     if (!user || user.role !== 'admin') {
       navigate('/');
@@ -27,12 +28,12 @@ const AdminOrders = () => {
     }
     
     fetchOrders();
-  }, [user, navigate]);
+  }, [user, navigate, authLoading]);
 
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const response = await orderAPI.getAll();
+      const {data:response} = await axios.get(process.env.REACT_APP_BACKEND_URL+'/api/admin/orders');
       setOrders(response.orders || []);
     } catch (error) {
       console.error('Error fetching orders:', error);
@@ -155,19 +156,10 @@ const AdminOrders = () => {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                  <Select value={trackingStatus} onValueChange={setTrackingStatus}>
-                    <Select.Trigger>
-                      <Select.Value placeholder="Select Status" />
-                    </Select.Trigger>
-                    <Select.Content>
-                      <Select.Item value="pending">Pending</Select.Item>
-                      <Select.Item value="confirmed">Confirmed</Select.Item>
-                      <Select.Item value="shipped">Shipped</Select.Item>
-                      <Select.Item value="out_for_delivery">Out for Delivery</Select.Item>
-                      <Select.Item value="delivered">Delivered</Select.Item>
-                      <Select.Item value="cancelled">Cancelled</Select.Item>
-                    </Select.Content>
-                  </Select>
+                  <select value={trackingStatus} onChange={e=>setTrackingStatus(e.target.value)}>
+                    <option value="">Choose status</option>
+                    {(['confirmed','packed','shipped','out_for_delivery','delivered','cancelled','return_requested','returned','refund_initiated','refunded']).map(value=><option key={value} value={value}>{value.replaceAll('_',' ')}</option>)}
+                  </select>
                 </div>
                 
                 <div>
